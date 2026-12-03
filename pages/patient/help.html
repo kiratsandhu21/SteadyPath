@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SteadyPath - Help & Support</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    :root{
+      --bg:#F0F0EE;--card:#FFFFFF;--text:#111111;--muted:#7A7A7A;--border:#E8E8E5;
+      --green:#16A34A;--green-bg:#DCFCE7;--green-icon:#22C55E;
+      --blue:#2563EB;--blue-bg:#DBEAFE;--blue-icon:#3B82F6;
+      --pink:#DB2777;--pink-bg:#FCE7F3;--pink-icon:#EC4899;
+      --amber:#D97706;--amber-bg:#FEF3C7;--red:#DC2626;--purple:#7C3AED;--purple-bg:#EDE9FE;
+      --shadow:0 2px 20px rgba(0,0,0,0.06);--shadow-hover:0 8px 36px rgba(0,0,0,0.11);
+      --radius:20px;
+    }
+    body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+    .topbar-wrap{position:sticky;top:0;z-index:100;padding:16px 32px;background:var(--bg);}
+    .topbar{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);display:flex;align-items:center;padding:12px 24px;gap:24px;}
+    .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-0.3px;color:var(--text);text-decoration:none;flex-shrink:0;}
+    .logo-icon{width:36px;height:36px;background:#111;border-radius:10px;display:flex;align-items:center;justify-content:center;}
+        .nav-tabs { position: relative; display: flex; align-items: center; gap: 4px; background: #F4F4F2; border-radius: 9999px; padding: 5px; margin: 0 auto; }
+    .nav-tab { position: relative; z-index: 2; padding: 8px 22px; border-radius: 9999px; font-size: 14px; font-weight: 600; color: var(--muted); text-decoration: none; transition: color 0.3s ease; white-space: nowrap; }
+    .nav-tab:hover { color: var(--text); }
+    .nav-tab.active { color: #fff; }
+        .nav-pill { position: absolute; top: 5px; bottom: 5px; left: 0; background: #111; border-radius: 9999px; transition: transform 0.3s ease, width 0.3s ease; z-index: 1; box-shadow: 0 2px 8px rgba(0,0,0,0.18); pointer-events: none; }
+    .main { transition: transform 0.3s ease, opacity 0.3s ease; opacity: 1; transform: translateX(0); }
+    .main.no-transition { transition: none !important; }
+    .main.slide-left-out { opacity: 0; transform: translateX(-30px); }
+    .main.slide-right-out { opacity: 0; transform: translateX(30px); }
+    .main.slide-left-in { opacity: 0; transform: translateX(30px); }
+    .main.slide-right-in { opacity: 0; transform: translateX(-30px); }
+    .topbar-actions{display:flex;align-items:center;gap:12px;flex-shrink:0;}
+    .icon-btn{width:40px;height:40px;border-radius:50%;background:#F4F4F2;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--muted);transition:background 0.2s;text-decoration:none;}
+    .icon-btn:hover{background:#E8E8E5;color:var(--text);}
+    .avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#16A34A,#3B82F6);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none;}
+    .main{padding:0 32px 48px;max-width:1440px;margin:0 auto;}
+    .page-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;}
+    .page-title{font-size:32px;font-weight:800;letter-spacing:-0.5px;}
+    .page-sub{font-size:14px;color:var(--muted);margin-top:4px;font-weight:500;}
+    .btn-primary{display:flex;align-items:center;gap:8px;background:#111;color:#fff;border:none;border-radius:9999px;padding:12px 24px;font-size:14px;font-weight:700;cursor:pointer;transition:transform 0.15s,box-shadow 0.15s;font-family:inherit;text-decoration:none;}
+    .btn-primary:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(0,0,0,0.2);}
+    .btn-primary:active{transform:scale(0.97);}
+    .btn-secondary{display:flex;align-items:center;gap:8px;background:var(--card);color:var(--text);border:1.5px solid var(--border);border-radius:9999px;padding:11px 22px;font-size:14px;font-weight:700;cursor:pointer;transition:all 0.15s;font-family:inherit;text-decoration:none;}
+    .btn-secondary:hover{border-color:#aaa;box-shadow:0 2px 8px rgba(0,0,0,0.08);}
+    .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);transition:transform 0.2s ease,box-shadow 0.2s ease;}
+    .card:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover);}
+    .card-flat{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);}
+    .material-symbols-outlined{font-variation-settings:'FILL' 1,'wght' 500;font-size:22px;}
+    .tag{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:9999px;font-size:12px;font-weight:700;}
+    .tag-green{background:var(--green-bg);color:var(--green);}
+    .tag-amber{background:var(--amber-bg);color:var(--amber);}
+    .tag-red{background:#FEE2E2;color:var(--red);}
+    .tag-blue{background:var(--blue-bg);color:var(--blue);}
+    .tag-purple{background:var(--purple-bg);color:var(--purple);}
+    .tag-gray{background:#F4F4F2;color:var(--muted);}
+    .toggle{position:relative;width:44px;height:24px;flex-shrink:0;cursor:pointer;}
+    .toggle input{opacity:0;width:0;height:0;}
+    .slider{position:absolute;inset:0;background:#D1D5DB;border-radius:9999px;transition:0.3s;}
+    .slider::before{content:'';position:absolute;height:18px;width:18px;left:3px;bottom:3px;background:#fff;border-radius:50%;transition:0.3s;}
+    .toggle input:checked+.slider{background:#111;}
+    .toggle input:checked+.slider::before{transform:translateX(20px);}
+    @media(max-width:768px){.main{padding:0 16px 48px;}.topbar-wrap{padding:12px 16px;}.nav-tabs{display:none;}.page-title{font-size:24px;}}
+  </style>
+</head>
+<body>
+<div class="topbar-wrap">
+  <div class="topbar">
+    <a href="/index.html" class="logo">
+      <div class="logo-icon"><span class="material-symbols-outlined" style="font-size:20px;color:#fff;">restaurant</span></div>
+      SteadyPath
+    </a>
+    <nav class="nav-tabs">
+      <a href="/pages/patient/dashboard.html" class="nav-tab">Dashboard</a>
+      <a href="/pages/patient/my-progress.html" class="nav-tab">Progress</a>
+      <a href="/pages/patient/reports.html" class="nav-tab">Reports</a>
+      <a href="/pages/patient/settings.html" class="nav-tab active">Settings</a>
+    </nav>
+    <div class="topbar-actions">
+      <a href="/pages/patient/help.html" class="icon-btn" title="Help"><span class="material-symbols-outlined" style="font-size:20px;">help</span></a>
+      <button class="icon-btn" title="Notifications" onclick="window.location='/pages/patient/settings.html#notifications'"><span class="material-symbols-outlined" style="font-size:20px;">notifications</span></button>
+      <a href="/index.html" class="avatar" title="Logout">R</a>
+    </div>
+  </div>
+</div>
+<main class="main">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Help &amp; Support</h1>
+      <p class="page-sub">Frequently asked questions and getting started guides</p>
+    </div>
+    <a href="mailto:support@steadypath.com" class="btn-primary">
+      <span class="material-symbols-outlined" style="font-size:18px;color:#fff;">mail</span>
+      Contact Support
+    </a>
+  </div>
+
+  <!-- Search -->
+  <div class="card-flat" style="padding:20px 24px;margin-bottom:20px;display:flex;align-items:center;gap:12px;">
+    <span class="material-symbols-outlined" style="font-size:22px;color:var(--muted);">search</span>
+    <input type="text" placeholder="Search help articles..." style="border:none;outline:none;font-family:inherit;font-size:15px;font-weight:500;background:transparent;flex:1;"/>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+    <!-- FAQ -->
+    <div class="card-flat" style="padding:24px;">
+      <div style="font-size:16px;font-weight:700;margin-bottom:20px;">Frequently Asked Questions</div>
+      
+      <div style="border-bottom:1px solid var(--border);">
+        <button onclick="toggleFaq(0)" style="width:100%;text-align:left;background:none;border:none;cursor:pointer;font-family:inherit;padding:14px 0;display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:14px;font-weight:700;">How does the SteadyPath spoon work?</span>
+          <span class="material-symbols-outlined" id="faq-icon-0" style="font-size:20px;color:var(--muted);transition:transform 0.2s;flex-shrink:0;">expand_more</span>
+        </button>
+        <div id="faq-0" style="display:none;padding:0 0 14px;font-size:13px;color:var(--muted);line-height:1.6;">The spoon uses built-in sensors and micro-motors to detect tremors and counteract them in real time, keeping your food stable.</div>
+      </div>
+      <div style="border-bottom:1px solid var(--border);">
+        <button onclick="toggleFaq(1)" style="width:100%;text-align:left;background:none;border:none;cursor:pointer;font-family:inherit;padding:14px 0;display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:14px;font-weight:700;">How do I sync the spoon to the app?</span>
+          <span class="material-symbols-outlined" id="faq-icon-1" style="font-size:20px;color:var(--muted);transition:transform 0.2s;flex-shrink:0;">expand_more</span>
+        </button>
+        <div id="faq-1" style="display:none;padding:0 0 14px;font-size:13px;color:var(--muted);line-height:1.6;">Hold the spoon button for 3 seconds until the LED blinks blue. Open the app and tap "Sync Device" in Settings.</div>
+      </div>
+      <div style="border-bottom:1px solid var(--border);">
+        <button onclick="toggleFaq(2)" style="width:100%;text-align:left;background:none;border:none;cursor:pointer;font-family:inherit;padding:14px 0;display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:14px;font-weight:700;">Why is my tremor data not showing?</span>
+          <span class="material-symbols-outlined" id="faq-icon-2" style="font-size:20px;color:var(--muted);transition:transform 0.2s;flex-shrink:0;">expand_more</span>
+        </button>
+        <div id="faq-2" style="display:none;padding:0 0 14px;font-size:13px;color:var(--muted);line-height:1.6;">Make sure the spoon is within 10 meters of your phone and Bluetooth is enabled. Try re-syncing from Settings.</div>
+      </div>
+      <div style="border-bottom:1px solid var(--border);">
+        <button onclick="toggleFaq(3)" style="width:100%;text-align:left;background:none;border:none;cursor:pointer;font-family:inherit;padding:14px 0;display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:14px;font-weight:700;">Can I share data with my caregiver?</span>
+          <span class="material-symbols-outlined" id="faq-icon-3" style="font-size:20px;color:var(--muted);transition:transform 0.2s;flex-shrink:0;">expand_more</span>
+        </button>
+        <div id="faq-3" style="display:none;padding:0 0 14px;font-size:13px;color:var(--muted);line-height:1.6;">Yes — go to Settings > Privacy and enable data sharing. Your caregiver will receive a weekly email summary.</div>
+      </div>
+      <div style="border-bottom:1px solid var(--border);">
+        <button onclick="toggleFaq(4)" style="width:100%;text-align:left;background:none;border:none;cursor:pointer;font-family:inherit;padding:14px 0;display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:14px;font-weight:700;">How do I charge the spoon?</span>
+          <span class="material-symbols-outlined" id="faq-icon-4" style="font-size:20px;color:var(--muted);transition:transform 0.2s;flex-shrink:0;">expand_more</span>
+        </button>
+        <div id="faq-4" style="display:none;padding:0 0 14px;font-size:13px;color:var(--muted);line-height:1.6;">Place it in the charging dock. A full charge takes 90 minutes and lasts approximately 8 hours of use.</div>
+      </div>
+    </div>
+
+    <!-- Quick Links -->
+    <div style="display:flex;flex-direction:column;gap:20px;">
+      <div class="card-flat" style="padding:24px;">
+        <div style="font-size:16px;font-weight:700;margin-bottom:16px;">Quick Links</div>
+        
+        <a href="/pages/patient/dashboard.html" style="display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;text-decoration:none;color:var(--text);background:#F9F9F7;margin-bottom:8px;transition:background 0.15s;" onmouseover="this.style.background='#F0F0EE'" onmouseout="this.style.background='#F9F9F7'">
+          <div style="width:36px;height:36px;border-radius:50%;background:var(--blue-bg);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <span class="material-symbols-outlined" style="font-size:18px;color:#3B82F6;">dashboard</span>
+          </div>
+          <span style="font-size:14px;font-weight:700;">Go to Dashboard</span>
+          <span class="material-symbols-outlined" style="font-size:16px;color:var(--muted);margin-left:auto;">arrow_forward_ios</span>
+        </a>
+        <a href="/pages/patient/my-progress.html" style="display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;text-decoration:none;color:var(--text);background:#F9F9F7;margin-bottom:8px;transition:background 0.15s;" onmouseover="this.style.background='#F0F0EE'" onmouseout="this.style.background='#F9F9F7'">
+          <div style="width:36px;height:36px;border-radius:50%;background:var(--green-bg);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <span class="material-symbols-outlined" style="font-size:18px;color:#22C55E;">monitoring</span>
+          </div>
+          <span style="font-size:14px;font-weight:700;">View My Progress</span>
+          <span class="material-symbols-outlined" style="font-size:16px;color:var(--muted);margin-left:auto;">arrow_forward_ios</span>
+        </a>
+        <a href="/pages/patient/reports.html" style="display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;text-decoration:none;color:var(--text);background:#F9F9F7;margin-bottom:8px;transition:background 0.15s;" onmouseover="this.style.background='#F0F0EE'" onmouseout="this.style.background='#F9F9F7'">
+          <div style="width:36px;height:36px;border-radius:50%;background:var(--purple-bg);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <span class="material-symbols-outlined" style="font-size:18px;color:#7C3AED;">description</span>
+          </div>
+          <span style="font-size:14px;font-weight:700;">Download Reports</span>
+          <span class="material-symbols-outlined" style="font-size:16px;color:var(--muted);margin-left:auto;">arrow_forward_ios</span>
+        </a>
+        <a href="/pages/patient/settings.html" style="display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;text-decoration:none;color:var(--text);background:#F9F9F7;margin-bottom:8px;transition:background 0.15s;" onmouseover="this.style.background='#F0F0EE'" onmouseout="this.style.background='#F9F9F7'">
+          <div style="width:36px;height:36px;border-radius:50%;background:var(--amber-bg);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <span class="material-symbols-outlined" style="font-size:18px;color:#D97706;">settings</span>
+          </div>
+          <span style="font-size:14px;font-weight:700;">Account Settings</span>
+          <span class="material-symbols-outlined" style="font-size:16px;color:var(--muted);margin-left:auto;">arrow_forward_ios</span>
+        </a>
+      </div>
+      <div class="card-flat" style="padding:24px;background:linear-gradient(135deg,#111 0%,#333 100%);">
+        <div style="font-size:16px;font-weight:700;color:#fff;margin-bottom:6px;">Need more help?</div>
+        <div style="font-size:13px;color:rgba(255,255,255,0.6);margin-bottom:16px;">Our support team is available Mon–Fri 9am–6pm</div>
+        <a href="mailto:support@steadypath.com" class="btn-primary" style="background:#fff;color:#111;width:fit-content;">
+          <span class="material-symbols-outlined" style="font-size:16px;color:#111;">mail</span>
+          Email Us
+        </a>
+      </div>
+    </div>
+  </div>
+</main>
+<script>
+  function toggleFaq(i){
+    const el=document.getElementById('faq-'+i);
+    const icon=document.getElementById('faq-icon-'+i);
+    const open=el.style.display==='block';
+    el.style.display=open?'none':'block';
+    icon.style.transform=open?'':'rotate(180deg)';
+  }
+</script>
+
+<!-- SPA Transitions -->
+<script>
+  function initNavPill() {
+    const tabs = document.querySelector('.nav-tabs');
+    if (!tabs) return;
+    let pill = tabs.querySelector('.nav-pill');
+    if (!pill) {
+      pill = document.createElement('div');
+      pill.className = 'nav-pill';
+      tabs.appendChild(pill);
+    }
+    const active = tabs.querySelector('.nav-tab.active');
+    if (active) {
+      pill.style.width = active.offsetWidth + 'px';
+      pill.style.transform = `translateX(${active.offsetLeft}px)`;
+    }
+
+    const links = Array.from(tabs.querySelectorAll('.nav-tab'));
+    links.forEach((link, index) => {
+      const newLink = link.cloneNode(true);
+      link.parentNode.replaceChild(newLink, link);
+      
+      newLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        const href = newLink.getAttribute('href');
+        if (newLink.classList.contains('active') || !href) return;
+
+        const currentActiveIndex = links.findIndex(l => document.querySelector('.nav-tab.active').getAttribute('href') === l.getAttribute('href'));
+        const isGoingRight = index > currentActiveIndex;
+
+        // Move pill immediately
+        document.querySelectorAll('.nav-tab').forEach(l => l.classList.remove('active'));
+        newLink.classList.add('active');
+        pill.style.width = newLink.offsetWidth + 'px';
+        pill.style.transform = `translateX(${newLink.offsetLeft}px)`;
+
+        // Animate main out
+        const main = document.querySelector('main.main');
+        if (main) {
+          main.classList.add(isGoingRight ? 'slide-left-out' : 'slide-right-out');
+        }
+
+        // Wait for slide out to finish (300ms)
+        setTimeout(async () => {
+          try {
+            const res = await fetch(href);
+            const text = await res.text();
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(text, 'text/html');
+            
+            const newMain = doc.querySelector('main.main');
+            if (newMain && main) {
+              // Set up initial state for slide in without animation
+              main.className = 'main no-transition ' + (isGoingRight ? 'slide-left-in' : 'slide-right-in');
+              main.innerHTML = newMain.innerHTML;
+              
+              // Force reflow
+              void main.offsetWidth;
+              
+              // Remove no-transition and trigger slide in animation
+              main.className = 'main';
+              
+              // Execute any scripts in the new content
+              const scripts = main.querySelectorAll('script');
+              scripts.forEach(s => {
+                const newScript = document.createElement('script');
+                newScript.textContent = s.textContent;
+                document.body.appendChild(newScript);
+              });
+              
+              // Update URL and Title
+              history.pushState(null, '', href);
+              document.title = doc.title;
+            } else {
+              window.location.href = href;
+            }
+          } catch(err) {
+            window.location.href = href;
+          }
+        }, 300); 
+      });
+    });
+  }
+
+  window.addEventListener('popstate', () => window.location.reload());
+  
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initNavPill);
+  } else {
+    initNavPill();
+  }
+</script>
+</body></html>

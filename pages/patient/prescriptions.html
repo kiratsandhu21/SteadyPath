@@ -1,0 +1,328 @@
+<!DOCTYPE html><html class="light" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>SteadyPath - Patient Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary-fixed-dim": "#92d0e2",
+                      "surface-container-highest": "#e1e3e4",
+                      "tertiary-container": "#8b5c2c",
+                      "secondary-fixed-dim": "#88d7a1",
+                      "primary-fixed": "#aeecff",
+                      "on-error-container": "#93000a",
+                      "surface-container-low": "#f2f4f5",
+                      "outline-variant": "#bfc8cb",
+                      "surface-container-high": "#e7e8e9",
+                      "primary-container": "#2d6e7e",
+                      "on-tertiary-container": "#ffdfc5",
+                      "inverse-on-surface": "#eff1f2",
+                      "surface-container-lowest": "#ffffff",
+                      "on-error": "#ffffff",
+                      "inverse-primary": "#92d0e2",
+                      "on-secondary": "#ffffff",
+                      "tertiary-fixed": "#ffdcbf",
+                      "error": "#ba1a1a",
+                      "tertiary-fixed-dim": "#f7ba82",
+                      "on-primary": "#ffffff",
+                      "surface-bright": "#f8f9fb",
+                      "outline": "#70787b",
+                      "on-primary-fixed": "#001f26",
+                      "inverse-surface": "#2e3132",
+                      "on-primary-container": "#b4eeff",
+                      "on-primary-fixed-variant": "#004e5d",
+                      "surface-container": "#eceeef",
+                      "on-tertiary-fixed": "#2d1600",
+                      "background": "#f8f9fb",
+                      "on-tertiary": "#ffffff",
+                      "on-tertiary-fixed-variant": "#663d0f",
+                      "on-secondary-container": "#1f7044",
+                      "tertiary": "#6f4516",
+                      "primary": "#075665",
+                      "surface-variant": "#e1e3e4",
+                      "surface-dim": "#d8dadb",
+                      "on-surface": "#191c1d",
+                      "on-secondary-fixed-variant": "#00522c",
+                      "on-background": "#191c1d",
+                      "on-surface-variant": "#40484b",
+                      "secondary": "#196c40",
+                      "secondary-fixed": "#a4f4bc",
+                      "secondary-container": "#a1f1b9",
+                      "on-secondary-fixed": "#00210f",
+                      "surface": "#f8f9fb",
+                      "surface-tint": "#246676",
+                      "error-container": "#ffdad6"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "touch-target-min": "56px",
+                      "gutter": "16px",
+                      "unit": "8px",
+                      "section-gap": "40px",
+                      "container-padding": "24px"
+              },
+              "fontFamily": {
+                      "label-lg": [
+                              "Inter"
+                      ],
+                      "headline-lg-mobile": [
+                              "Inter"
+                      ],
+                      "display-lg": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "label-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "letterSpacing": "0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "28px",
+                              {
+                                      "lineHeight": "36px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-md": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-lg": [
+                              "20px",
+                              {
+                                      "lineHeight": "30px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "fontWeight": "700"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        body {
+            background-color: #FAFAF8;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1;
+        }
+        .card {
+            background-color: #FFFFFF;
+            border: 1px solid #E6E6E2;
+            border-radius: 12px;
+        }
+        .btn-primary {
+            background-color: var(--color-primary);
+            color: #FFFFFF;
+            min-height: 56px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+        .btn-primary:active {
+            background-color: var(--color-primary-container);
+        }
+        .btn-secondary {
+            border: 2px solid var(--color-primary);
+            color: var(--color-primary);
+            min-height: 56px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+        .btn-secondary:active {
+            background-color: var(--color-surface-container-low);
+        }
+    </style>
+</head>
+<body class="flex h-screen overflow-hidden font-body-md text-on-surface bg-[#FAFAF8]">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col h-screen p-4 gap-unit docked left-0 w-64 bg-surface-container-low dark:bg-inverse-surface border-r border-outline-variant shrink-0 z-20">
+<div class="flex items-center gap-3 px-4 py-2 mb-6">
+<span class="font-headline-md text-headline-md text-primary dark:text-primary-fixed">SteadyPath</span>
+</div>
+<div class="flex items-center gap-4 px-4 py-3 mb-6"><img class="w-12 h-12 rounded-full object-cover" src="{{DATA:IMAGE:PATIENT_AVATAR}}" alt="Robert's profile picture"><div><p class="font-label-lg text-label-lg text-on-surface">Robert</p><p class="font-body-md text-body-md text-on-surface-variant text-sm">Patient ID: #8821</p></div></div>
+<nav class="flex-1 space-y-2 overflow-y-auto pr-2">
+<a class="flex items-center gap-3 px-4 py-3 bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-xl font-bold scale-95 transition-transform" href="/pages/patient/dashboard.html">
+<span class="material-symbols-outlined" data-icon="dashboard" data-weight="fill">dashboard</span>
+<span class="font-label-lg text-label-lg">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-surface-variant hover:bg-surface-variant dark:hover:bg-surface-variant rounded-xl hover:bg-surface-container-high dark:hover:bg-surface-container" href="/pages/patient/my-progress.html">
+<span class="material-symbols-outlined" data-icon="monitoring" data-weight="fill">monitoring</span>
+<span class="font-label-lg text-label-lg">My Progress</span>
+</a>
+
+
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-surface-variant hover:bg-surface-variant dark:hover:bg-surface-variant rounded-xl hover:bg-surface-container-high dark:hover:bg-surface-container" href="/pages/patient/reports.html">
+<span class="material-symbols-outlined" data-icon="description" data-weight="fill">description</span>
+<span class="font-label-lg text-label-lg">Reports</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-surface-variant hover:bg-surface-variant dark:hover:bg-surface-variant rounded-xl hover:bg-surface-container-high dark:hover:bg-surface-container" href="/pages/patient/notifications.html">
+<span class="material-symbols-outlined" data-icon="notifications" data-weight="fill">notifications</span>
+<span class="font-label-lg text-label-lg">Notifications</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-surface-variant hover:bg-surface-variant dark:hover:bg-surface-variant rounded-xl hover:bg-surface-container-high dark:hover:bg-surface-container" href="/pages/patient/settings.html">
+<span class="material-symbols-outlined" data-icon="settings" data-weight="fill">settings</span>
+<span class="font-label-lg text-label-lg">Settings</span>
+</a>
+</nav>
+<div class="mt-auto pt-4 border-t border-outline-variant space-y-2">
+
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-surface-variant hover:bg-surface-variant dark:hover:bg-surface-variant rounded-xl hover:bg-surface-container-high dark:hover:bg-surface-container" href="/pages/patient/help.html">
+<span class="material-symbols-outlined" data-icon="help" data-weight="fill">help</span>
+<span class="font-label-lg text-label-lg">Help</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-surface-variant hover:bg-surface-variant dark:hover:bg-surface-variant rounded-xl hover:bg-surface-container-high dark:hover:bg-surface-container" href="/index.html">
+<span class="material-symbols-outlined" data-icon="logout" data-weight="fill">logout</span>
+<span class="font-label-lg text-label-lg">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col min-w-0 bg-background overflow-y-auto pt-8 px-4 md:px-8">
+<div class="max-w-7xl mx-auto space-y-8 pb-32">
+  <header class="flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
+    <div>
+      <h1 class="font-display-lg text-display-lg text-on-surface">Prescriptions</h1>
+      <p class="font-body-lg text-on-surface-variant">Active medications and refill history.</p>
+    </div>
+    <button class="btn-primary flex items-center gap-2"><span class="material-symbols-outlined">add</span> Request Refill</button>
+  </header>
+  
+  <div class="bg-primary-container/40 border border-primary/20 rounded-xl p-4 flex gap-4 items-start shadow-sm mb-6">
+    <span class="material-symbols-outlined text-primary text-3xl">info</span>
+    <div>
+      <h4 class="font-title-md font-bold text-on-surface">Important Reminder</h4>
+      <p class="font-body-sm text-on-surface-variant mt-1">Remember to take your Levodopa approximately 30 minutes before your meals to maximize tremor reduction during eating.</p>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <div class="lg:col-span-2 space-y-6">
+      <div class="card p-6 border border-outline-variant shadow-sm flex flex-col sm:flex-row gap-4 hover:shadow-md transition-shadow">
+        <div class="text-primary bg-primary-container p-4 rounded-full h-fit shadow-inner"><span class="material-symbols-outlined text-3xl">medication</span></div>
+        <div class="flex-1 space-y-2">
+          <div class="flex justify-between items-start">
+             <h3 class="font-display-sm text-on-surface font-bold">Levodopa / Carbidopa</h3>
+             <span class="px-2 py-1 bg-surface-container-highest rounded text-xs font-bold text-on-surface-variant border border-outline-variant">Active</span>
+          </div>
+          <p class="font-title-md text-primary">25mg / 100mg Tablet</p>
+          <div class="bg-surface-container-low p-3 rounded border border-outline-variant mt-2">
+             <p class="font-body-sm text-on-surface-variant flex items-center gap-2"><span class="material-symbols-outlined text-sm">schedule</span> Take 1 tablet 3 times daily (approx 30 mins before meals).</p>
+          </div>
+          <div class="flex justify-between items-center pt-4 border-t border-outline-variant mt-4">
+            <span class="font-label-md text-secondary bg-secondary-container px-3 py-1 rounded-full font-bold">14 days left</span>
+            <button class="text-primary hover:text-primary-container font-label-md font-bold transition-colors uppercase tracking-wide">Refill Now</button>
+          </div>
+        </div>
+      </div>
+      
+      <div class="card p-6 border border-outline-variant shadow-sm flex flex-col sm:flex-row gap-4 hover:shadow-md transition-shadow">
+        <div class="text-error bg-error-container p-4 rounded-full h-fit shadow-inner"><span class="material-symbols-outlined text-3xl">medication</span></div>
+        <div class="flex-1 space-y-2">
+          <div class="flex justify-between items-start">
+             <h3 class="font-display-sm text-on-surface font-bold">Pramipexole</h3>
+             <span class="px-2 py-1 bg-surface-container-highest rounded text-xs font-bold text-on-surface-variant border border-outline-variant">Active</span>
+          </div>
+          <p class="font-title-md text-primary">0.125mg Tablet</p>
+          <div class="bg-surface-container-low p-3 rounded border border-outline-variant mt-2">
+             <p class="font-body-sm text-on-surface-variant flex items-center gap-2"><span class="material-symbols-outlined text-sm">nightlight</span> Take 1 tablet once daily before bedtime.</p>
+          </div>
+          <div class="flex justify-between items-center pt-4 border-t border-outline-variant mt-4">
+            <span class="font-label-md text-error bg-error-container px-3 py-1 rounded-full font-bold">5 days left</span>
+            <button class="btn-primary py-2 px-4 rounded-lg font-label-md transition-colors shadow-sm">Urgent Refill</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="space-y-6">
+      <div class="card p-6 border border-outline-variant shadow-sm bg-surface-container-lowest">
+        <h3 class="font-headline-md text-on-surface mb-4 border-b border-outline-variant pb-2 flex items-center gap-2"><span class="material-symbols-outlined text-primary">local_pharmacy</span> Preferred Pharmacy</h3>
+        <p class="font-title-md font-bold text-on-surface">Main Street Care Pharmacy</p>
+        <p class="font-body-sm text-on-surface-variant mt-1">456 Main St, Cityville</p>
+        <p class="font-body-sm text-on-surface-variant mt-1 mb-4">(555) 987-6543</p>
+        <div class="flex flex-col gap-2">
+           <button class="w-full py-2 bg-surface text-primary border border-primary rounded hover:bg-primary-container transition-colors font-bold text-sm">Call Pharmacy</button>
+           <button class="w-full py-2 bg-surface text-on-surface-variant border border-outline rounded hover:bg-surface-container transition-colors font-bold text-sm">Change Preferred Pharmacy</button>
+        </div>
+      </div>
+      
+      <div class="card p-6 border border-outline-variant shadow-sm bg-surface-container-lowest">
+        <h3 class="font-headline-md text-on-surface mb-4 border-b border-outline-variant pb-2 flex items-center gap-2"><span class="material-symbols-outlined text-primary">history</span> Refill History</h3>
+        <ul class="space-y-3">
+           <li class="flex justify-between text-sm">
+             <span class="font-bold text-on-surface">Levodopa</span>
+             <span class="text-on-surface-variant">Sep 15</span>
+           </li>
+           <li class="flex justify-between text-sm">
+             <span class="font-bold text-on-surface">Pramipexole</span>
+             <span class="text-on-surface-variant">Sep 10</span>
+           </li>
+           <li class="flex justify-between text-sm">
+             <span class="font-bold text-on-surface">Levodopa</span>
+             <span class="text-on-surface-variant">Aug 15</span>
+           </li>
+        </ul>
+        <button class="w-full mt-4 text-primary font-label-sm text-sm hover:underline">View Full History</button>
+      </div>
+    </div>
+  </div>
+</div></main>
+
+
+</body></html>

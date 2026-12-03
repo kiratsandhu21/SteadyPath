@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SteadyPath Platform - Doctor Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline-variant": "#bfc8cb",
+                        "secondary-container": "#a1f1b9",
+                        "error": "#ba1a1a",
+                        "on-secondary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "tertiary-container": "#8b5c2c",
+                        "on-tertiary-container": "#ffdfc5",
+                        "inverse-surface": "#2e3132",
+                        "tertiary-fixed": "#ffdcbf",
+                        "surface-tint": "#246676",
+                        "on-secondary-container": "#1f7044",
+                        "surface-container": "#eceeef",
+                        "surface-container-high": "#e7e8e9",
+                        "background": "#f8f9fb",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#40484b",
+                        "secondary": "#196c40",
+                        "surface-dim": "#d8dadb",
+                        "error-container": "#ffdad6",
+                        "on-primary": "#ffffff",
+                        "outline": "#70787b",
+                        "on-secondary-fixed": "#00210f",
+                        "secondary-fixed": "#a4f4bc",
+                        "on-background": "#191c1d",
+                        "secondary-fixed-dim": "#88d7a1",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed-variant": "#00522c",
+                        "primary-container": "#2d6e7e",
+                        "on-tertiary-fixed": "#2d1600",
+                        "surface-variant": "#e1e3e4",
+                        "primary-fixed": "#aeecff",
+                        "tertiary-fixed-dim": "#f7ba82",
+                        "inverse-on-surface": "#eff1f2",
+                        "on-error": "#ffffff",
+                        "on-primary-container": "#b4eeff",
+                        "surface-container-highest": "#e1e3e4",
+                        "surface-bright": "#f8f9fb",
+                        "tertiary": "#6f4516",
+                        "primary-fixed-dim": "#92d0e2",
+                        "on-tertiary-fixed-variant": "#663d0f",
+                        "on-primary-fixed": "#001f26",
+                        "on-surface": "#191c1d",
+                        "inverse-primary": "#92d0e2",
+                        "surface": "#f8f9fb",
+                        "surface-container-low": "#f2f4f5",
+                        "primary": "#075665",
+                        "on-primary-fixed-variant": "#004e5d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "touch-target-min": "56px",
+                        "section-gap": "40px",
+                        "unit": "8px",
+                        "container-padding": "24px"
+                    },
+                    "fontFamily": {
+                        "label-lg": ["Inter", "sans-serif"],
+                        "headline-lg-mobile": ["Inter", "sans-serif"],
+                        "body-md": ["Inter", "sans-serif"],
+                        "headline-lg": ["Inter", "sans-serif"],
+                        "headline-md": ["Inter", "sans-serif"],
+                        "display-lg": ["Inter", "sans-serif"],
+                        "body-lg": ["Inter", "sans-serif"],
+                        "sans": ["Inter", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen antialiased">
+<div class="relative flex h-auto min-h-screen w-full flex-col bg-background group/design-root overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col md:flex-row">
+<!-- Left Sidebar (Shared Nav equivalent logic) -->
+<aside class="flex w-full md:w-64 flex-col justify-between bg-surface-container-lowest border-r border-outline-variant p-4 md:min-h-screen sticky top-0 shrink-0">
+<div class="flex flex-col gap-6">
+<!-- Brand -->
+<div class="flex items-center gap-3 px-2 py-3">
+<div class="size-8 text-primary">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M39.475 21.6262C40.358 21.4363 40.6863 21.5589 40.7581 21.5934C40.7876 21.655 40.8547 21.857 40.8082 22.3336C40.7408 23.0255 40.4502 24.0046 39.8572 25.2301C38.6799 27.6631 36.5085 30.6631 33.5858 33.5858C30.6631 36.5085 27.6632 38.6799 25.2301 39.8572C24.0046 40.4502 23.0255 40.7407 22.3336 40.8082C21.8571 40.8547 21.6551 40.7875 21.5934 40.7581C21.5589 40.6863 21.4363 40.358 21.6262 39.475C21.8562 38.4054 22.4689 36.9657 23.5038 35.2817C24.7575 33.2417 26.5497 30.9744 28.7621 28.762C30.9744 26.5497 33.2417 24.7574 35.2817 23.5037C36.9657 22.4689 38.4054 21.8562 39.475 21.6262ZM4.41189 29.2403L18.7597 43.5881C19.8813 44.7097 21.4027 44.9179 22.7217 44.7893C24.0585 44.659 25.5148 44.1631 26.9723 43.4579C29.9052 42.0387 33.2618 39.5667 36.4142 36.4142C39.5667 33.2618 42.0387 29.9052 43.4579 26.9723C44.1631 25.5148 44.659 24.0585 44.7893 22.7217C44.9179 21.4027 44.7097 19.8813 43.5881 18.7597L29.2403 4.41187C27.8527 3.02428 25.8765 3.02573 24.2861 3.36776C22.6081 3.72863 20.7334 4.58419 18.8396 5.74801C16.4978 7.18716 13.9881 9.18353 11.5858 11.5858C9.18354 13.988 7.18717 16.4978 5.74802 18.8396C4.58421 20.7334 3.72865 22.6081 3.36778 24.2861C3.02574 25.8765 3.02429 27.8527 4.41189 29.2403Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h2 class="text-on-background text-lg font-bold leading-tight tracking-[-0.015em]">SteadyPath</h2>
+</div>
+<!-- User Profile -->
+<div class="flex gap-3 px-2">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-12 shadow-sm" data-alt="A professional headshot of a middle-aged male doctor with a warm, reassuring smile. He is wearing a white medical coat over a light blue collared shirt. The background is a softly blurred, modern clinic setting with plenty of natural light. High-key lighting emphasizes a clean, trustworthy medical aesthetic typical of a healthcare platform." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBaGJIjFS_r4sMVy3MN397ll9gFvkuAlC1SGEoD_VKO4Wnj_NiK8bFCnSKI4GHkCX91FFj3puFjJjPScpQPZZQ6dxXT9Jk02MhjdtoyNoSSLBXlINzvGoan8zh4XgsE5sI1orpICMdectIN1AZQllYggtjKbUgMdjJXsUym_J9Ym3g32dQ4TZeTJfAwjxowJYUuK9u87qUktL9N7oWAOX2Mszkofkh5YBpwfNdti0xizb9_6LxVdW2shqBRjFlghaYw8MM25v7e8Y3J')"></div>
+<div class="flex flex-col justify-center">
+<h1 class="text-on-background text-base font-semibold leading-normal">Dr. Smith</h1>
+<p class="text-on-surface-variant text-sm font-medium leading-normal">Neurologist</p>
+</div>
+</div>
+<!-- Navigation -->
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-surface-container-high text-on-background transition-colors hover:bg-surface-container-highest" href="/pages/doctor/dashboard.html">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="text-sm font-semibold leading-normal">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-background transition-colors" href="/pages/doctor/patients.html">
+<span class="material-symbols-outlined">group</span>
+<span class="text-sm font-medium leading-normal">Patients</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-background transition-colors" href="/pages/doctor/analytics.html">
+<span class="material-symbols-outlined">bar_chart</span>
+<span class="text-sm font-medium leading-normal">Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-background transition-colors" href="/pages/doctor/settings.html">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-sm font-medium leading-normal">Settings</span>
+</a>
+</nav>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col min-w-0 bg-background overflow-y-auto">
+<!-- Header -->
+<header class="flex flex-wrap items-end justify-between gap-4 px-6 md:px-8 py-6 border-b border-outline-variant bg-surface-container-lowest sticky top-0 z-10">
+<div class="flex flex-col gap-1">
+<h1 class="text-on-background text-headline-lg font-bold">Patient Overview</h1>
+<p class="text-on-surface-variant text-body-md">Monitoring 42 active patients. <span class="text-error font-semibold">3 require attention.</span></p>
+</div>
+<div class="flex flex-wrap items-center gap-3">
+<button class="flex items-center gap-2 h-10 px-4 rounded-lg bg-surface-container-high text-on-background font-medium hover:bg-surface-container-highest transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[20px]">file_download</span>
+                            Download PDF
+                        </button>
+<button class="flex items-center gap-2 h-10 px-4 rounded-lg bg-primary text-on-primary font-medium hover:bg-primary-container hover:text-on-primary-container transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[20px]">export_notes</span>
+                            Export Data
+                        </button>
+</div>
+</header>
+<div class="p-6 md:p-8 flex flex-col gap-6 max-w-7xl mx-auto w-full">
+<!-- Top Three Columns -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+<!-- Col 1: Patient Roster -->
+<section class="flex flex-col gap-4 bg-surface-container-lowest rounded-xl border border-outline-variant p-5 shadow-sm lg:col-span-1 h-full max-h-[600px] overflow-hidden flex flex-col">
+<div class="flex items-center justify-between">
+<h2 class="text-headline-md font-semibold text-on-background">Patient List</h2>
+<span class="bg-surface-container-high text-on-surface-variant px-2 py-0.5 rounded-full text-sm font-medium">42</span>
+</div>
+<!-- Search -->
+<div class="relative w-full shrink-0">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full h-10 pl-10 pr-4 rounded-lg bg-surface border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary text-sm placeholder:text-on-surface-variant transition-all" placeholder="Search patients..." type="text"/>
+</div>
+<!-- List -->
+<div class="flex-1 overflow-y-auto pr-2 -mr-2 flex flex-col gap-2">
+<!-- Patient Item (Attention) -->
+<div class="p-3 rounded-lg bg-error-container/20 border border-error-container hover:bg-error-container/30 transition-colors cursor-pointer group">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-semibold text-on-background group-hover:text-primary transition-colors">Eleanor James</h3>
+<div class="flex size-2 mt-1.5 rounded-full bg-error shrink-0"></div>
+</div>
+<div class="flex items-center gap-2 text-sm text-on-surface-variant">
+<span>72y</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span>Stage II</span>
+</div>
+<p class="text-xs font-medium text-error mt-2">Attention Required</p>
+</div>
+<!-- Patient Item (Normal) -->
+<div class="p-3 rounded-lg bg-surface border border-outline-variant hover:border-primary hover:shadow-sm transition-all cursor-pointer group">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-semibold text-on-background group-hover:text-primary transition-colors">Robert Chen</h3>
+<div class="flex size-2 mt-1.5 rounded-full bg-secondary shrink-0"></div>
+</div>
+<div class="flex items-center gap-2 text-sm text-on-surface-variant">
+<span>68y</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span>Stage I</span>
+</div>
+<p class="text-xs font-medium text-on-surface-variant mt-2">Stable</p>
+</div>
+<!-- Patient Item (Normal) -->
+<div class="p-3 rounded-lg bg-surface border border-outline-variant hover:border-primary hover:shadow-sm transition-all cursor-pointer group">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-semibold text-on-background group-hover:text-primary transition-colors">Martha Washington</h3>
+<div class="flex size-2 mt-1.5 rounded-full bg-secondary shrink-0"></div>
+</div>
+<div class="flex items-center gap-2 text-sm text-on-surface-variant">
+<span>75y</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span>Stage III</span>
+</div>
+<p class="text-xs font-medium text-on-surface-variant mt-2">Stable</p>
+</div>
+</div>
+</section>
+<!-- Col 2: Clinical Summary -->
+<section class="flex flex-col gap-4 bg-surface-container-lowest rounded-xl border border-outline-variant p-5 shadow-sm lg:col-span-1 h-full">
+<div class="flex items-center justify-between mb-2">
+<h2 class="text-headline-md font-semibold text-on-background">Aggregate Summary</h2>
+<span class="material-symbols-outlined text-on-surface-variant">monitoring</span>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface p-4 rounded-lg border border-outline-variant flex flex-col items-center text-center justify-center min-h-[120px]">
+<p class="text-sm font-medium text-on-surface-variant mb-1">Avg Tremor Severity</p>
+<p class="text-3xl font-bold text-on-background">4.2</p>
+<div class="flex items-center gap-1 mt-2 text-error text-xs font-medium">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+<span>+0.3 this week</span>
+</div>
+</div>
+<div class="bg-surface p-4 rounded-lg border border-outline-variant flex flex-col items-center text-center justify-center min-h-[120px]">
+<p class="text-sm font-medium text-on-surface-variant mb-1">Stability Score</p>
+<p class="text-3xl font-bold text-primary">78<span class="text-lg text-on-surface-variant font-normal">/100</span></p>
+<div class="flex items-center gap-1 mt-2 text-secondary text-xs font-medium">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+<span>+2 pts</span>
+</div>
+</div>
+</div>
+<div class="mt-4 bg-primary-container/10 p-4 rounded-lg border border-primary-container/20">
+<h4 class="text-sm font-semibold text-on-background mb-2">Population Health</h4>
+<div class="flex flex-col gap-3">
+<div>
+<div class="flex justify-between text-xs mb-1">
+<span class="text-on-surface-variant">Stable</span>
+<span class="font-medium">85%</span>
+</div>
+<div class="w-full bg-surface-container-high rounded-full h-1.5">
+<div class="bg-secondary h-1.5 rounded-full" style="width: 85%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-xs mb-1">
+<span class="text-on-surface-variant">Requires Review</span>
+<span class="font-medium">15%</span>
+</div>
+<div class="w-full bg-surface-container-high rounded-full h-1.5">
+<div class="bg-error h-1.5 rounded-full" style="width: 15%"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Col 3: AI Insights -->
+<section class="flex flex-col gap-4 bg-surface-container-lowest rounded-xl border border-outline-variant p-5 shadow-sm lg:col-span-1 h-full">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">lightbulb</span>
+<h2 class="text-headline-md font-semibold text-on-background">AI Insights</h2>
+</div>
+<div class="flex flex-col gap-3">
+<!-- Alert Insight -->
+<div class="p-4 rounded-lg bg-error-container/20 border border-error-container/30 flex gap-3 items-start">
+<span class="material-symbols-outlined text-error shrink-0 mt-0.5">warning</span>
+<div>
+<h4 class="text-sm font-semibold text-on-background">Tremor Pattern Shift</h4>
+<p class="text-sm text-on-surface-variant mt-1 leading-snug">Tremor severity across the cohort increased by <span class="font-medium text-error">12% in morning hours</span> over the past week.</p>
+</div>
+</div>
+<!-- Positive Insight -->
+<div class="p-4 rounded-lg bg-secondary-container/20 border border-secondary-container/30 flex gap-3 items-start">
+<span class="material-symbols-outlined text-secondary shrink-0 mt-0.5">check_circle</span>
+<div>
+<h4 class="text-sm font-semibold text-on-background">Medication Adherence</h4>
+<p class="text-sm text-on-surface-variant mt-1 leading-snug">Overall medication adherence remains strong at 94%, contributing to the high stability score.</p>
+</div>
+</div>
+<!-- General Insight -->
+<div class="p-4 rounded-lg bg-surface border border-outline-variant flex gap-3 items-start">
+<span class="material-symbols-outlined text-primary shrink-0 mt-0.5">info</span>
+<div>
+<h4 class="text-sm font-semibold text-on-background">Eating Pattern Alert</h4>
+<p class="text-sm text-on-surface-variant mt-1 leading-snug">3 patients show minor disruptions in evening eating patterns. Monitor closely.</p>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Bottom: Detailed Analytics (Chart Placeholder) -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant p-6 shadow-sm w-full flex flex-col gap-6">
+<div class="flex flex-wrap items-center justify-between gap-4">
+<div>
+<h2 class="text-headline-md font-semibold text-on-background">Cohort Trends: Tremor &amp; Eating Patterns</h2>
+<p class="text-sm text-on-surface-variant">30-day aggregate view</p>
+</div>
+<div class="flex gap-2">
+<button class="px-3 py-1.5 text-sm font-medium rounded-md bg-surface-container-high text-on-background hover:bg-surface-container-highest transition-colors">1W</button>
+<button class="px-3 py-1.5 text-sm font-medium rounded-md bg-primary text-on-primary shadow-sm">1M</button>
+<button class="px-3 py-1.5 text-sm font-medium rounded-md bg-surface-container-high text-on-background hover:bg-surface-container-highest transition-colors">3M</button>
+</div>
+</div>
+<!-- Abstract Chart Visual -->
+<div class="w-full h-64 bg-surface rounded-lg border border-outline-variant flex items-end relative overflow-hidden p-4 group">
+<!-- Grid lines -->
+<div class="absolute inset-0 flex flex-col justify-between px-4 py-8 pointer-events-none opacity-20">
+<div class="w-full h-px bg-on-surface-variant"></div>
+<div class="w-full h-px bg-on-surface-variant"></div>
+<div class="w-full h-px bg-on-surface-variant"></div>
+<div class="w-full h-px bg-on-surface-variant"></div>
+</div>
+<!-- Stylized Bars/Lines to represent data -->
+<div class="w-full h-full flex items-end justify-between px-2 gap-2 relative z-10">
+<!-- Decorative data points -->
+<div class="w-full flex items-end justify-around h-full opacity-80">
+<div class="w-8 bg-primary-container rounded-t-sm h-[40%] hover:h-[45%] transition-all duration-300"></div>
+<div class="w-8 bg-primary rounded-t-sm h-[60%] hover:h-[65%] transition-all duration-300"></div>
+<div class="w-8 bg-primary-container rounded-t-sm h-[50%] hover:h-[55%] transition-all duration-300"></div>
+<div class="w-8 bg-error-container rounded-t-sm h-[80%] hover:h-[85%] transition-all duration-300"></div>
+<div class="w-8 bg-primary rounded-t-sm h-[45%] hover:h-[50%] transition-all duration-300"></div>
+<div class="w-8 bg-primary-container rounded-t-sm h-[30%] hover:h-[35%] transition-all duration-300"></div>
+<div class="w-8 bg-primary rounded-t-sm h-[55%] hover:h-[60%] transition-all duration-300"></div>
+</div>
+<!-- Overlay Line (SVG placeholder for trend) -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none drop-shadow-md" preserveaspectratio="none" viewbox="0 0 100 100">
+<path class="text-tertiary-container" d="M0,80 Q20,60 40,70 T80,30 T100,50" fill="none" stroke="currentColor" stroke-width="2"></path>
+</svg>
+</div>
+<div class="absolute inset-0 flex items-center justify-center bg-background/50 opacity-0 group-hover:opacity-100 transition-opacity backdrop-blur-[1px]">
+<p class="text-sm font-medium text-on-background bg-surface px-3 py-1.5 rounded shadow-md border border-outline-variant">Interactive Chart Component</p>
+</div>
+</div>
+<div class="flex items-center justify-center gap-6 text-sm text-on-surface-variant">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-sm bg-primary"></span>
+<span>Tremor Events</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-0.5 bg-tertiary-container"></span>
+<span>Eating Disruptions</span>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+</div>
+</body></html>

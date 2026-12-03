@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SteadyPath - Settings & Notifications</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    :root{
+      --bg:#F0F0EE;--card:#FFFFFF;--text:#111111;--muted:#7A7A7A;--border:#E8E8E5;
+      --green:#16A34A;--green-bg:#DCFCE7;--green-icon:#22C55E;
+      --blue:#2563EB;--blue-bg:#DBEAFE;--blue-icon:#3B82F6;
+      --pink:#DB2777;--pink-bg:#FCE7F3;--pink-icon:#EC4899;
+      --amber:#D97706;--amber-bg:#FEF3C7;--red:#DC2626;--purple:#7C3AED;--purple-bg:#EDE9FE;
+      --shadow:0 2px 20px rgba(0,0,0,0.06);--shadow-hover:0 8px 36px rgba(0,0,0,0.11);
+      --radius:20px;
+    }
+    body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+    .topbar-wrap{position:sticky;top:0;z-index:100;padding:16px 32px;background:var(--bg);}
+    .topbar{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);display:flex;align-items:center;padding:12px 24px;gap:24px;}
+    .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-0.3px;color:var(--text);text-decoration:none;flex-shrink:0;}
+    .logo-icon{width:36px;height:36px;background:#111;border-radius:10px;display:flex;align-items:center;justify-content:center;}
+        .nav-tabs { position: relative; display: flex; align-items: center; gap: 4px; background: #F4F4F2; border-radius: 9999px; padding: 5px; margin: 0 auto; }
+    .nav-tab { position: relative; z-index: 2; padding: 8px 22px; border-radius: 9999px; font-size: 14px; font-weight: 600; color: var(--muted); text-decoration: none; transition: color 0.3s ease; white-space: nowrap; }
+    .nav-tab:hover { color: var(--text); }
+    .nav-tab.active { color: #fff; }
+        .nav-pill { position: absolute; top: 5px; bottom: 5px; left: 0; background: #111; border-radius: 9999px; transition: transform 0.3s ease, width 0.3s ease; z-index: 1; box-shadow: 0 2px 8px rgba(0,0,0,0.18); pointer-events: none; }
+    .main { transition: transform 0.3s ease, opacity 0.3s ease; opacity: 1; transform: translateX(0); }
+    .main.no-transition { transition: none !important; }
+    .main.slide-left-out { opacity: 0; transform: translateX(-30px); }
+    .main.slide-right-out { opacity: 0; transform: translateX(30px); }
+    .main.slide-left-in { opacity: 0; transform: translateX(30px); }
+    .main.slide-right-in { opacity: 0; transform: translateX(-30px); }
+    .topbar-actions{display:flex;align-items:center;gap:12px;flex-shrink:0;}
+    .icon-btn{width:40px;height:40px;border-radius:50%;background:#F4F4F2;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--muted);transition:background 0.2s;text-decoration:none;}
+    .icon-btn:hover{background:#E8E8E5;color:var(--text);}
+    .avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#16A34A,#3B82F6);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none;}
+    .main{padding:0 32px 48px;max-width:1440px;margin:0 auto;}
+    .page-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;}
+    .page-title{font-size:32px;font-weight:800;letter-spacing:-0.5px;}
+    .page-sub{font-size:14px;color:var(--muted);margin-top:4px;font-weight:500;}
+    .btn-primary{display:flex;align-items:center;gap:8px;background:#111;color:#fff;border:none;border-radius:9999px;padding:12px 24px;font-size:14px;font-weight:700;cursor:pointer;transition:transform 0.15s,box-shadow 0.15s;font-family:inherit;text-decoration:none;}
+    .btn-primary:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(0,0,0,0.2);}
+    .btn-primary:active{transform:scale(0.97);}
+    .btn-secondary{display:flex;align-items:center;gap:8px;background:var(--card);color:var(--text);border:1.5px solid var(--border);border-radius:9999px;padding:11px 22px;font-size:14px;font-weight:700;cursor:pointer;transition:all 0.15s;font-family:inherit;text-decoration:none;}
+    .btn-secondary:hover{border-color:#aaa;box-shadow:0 2px 8px rgba(0,0,0,0.08);}
+    .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);transition:transform 0.2s ease,box-shadow 0.2s ease;}
+    .card:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover);}
+    .card-flat{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);}
+    .material-symbols-outlined{font-variation-settings:'FILL' 1,'wght' 500;font-size:22px;}
+    .tag{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:9999px;font-size:12px;font-weight:700;}
+    .tag-green{background:var(--green-bg);color:var(--green);}
+    .tag-amber{background:var(--amber-bg);color:var(--amber);}
+    .tag-red{background:#FEE2E2;color:var(--red);}
+    .tag-blue{background:var(--blue-bg);color:var(--blue);}
+    .tag-purple{background:var(--purple-bg);color:var(--purple);}
+    .tag-gray{background:#F4F4F2;color:var(--muted);}
+    .toggle{position:relative;width:44px;height:24px;flex-shrink:0;cursor:pointer;}
+    .toggle input{opacity:0;width:0;height:0;}
+    .slider{position:absolute;inset:0;background:#D1D5DB;border-radius:9999px;transition:0.3s;}
+    .slider::before{content:'';position:absolute;height:18px;width:18px;left:3px;bottom:3px;background:#fff;border-radius:50%;transition:0.3s;}
+    .toggle input:checked+.slider{background:#111;}
+    .toggle input:checked+.slider::before{transform:translateX(20px);}
+    @media(max-width:768px){.main{padding:0 16px 48px;}.topbar-wrap{padding:12px 16px;}.nav-tabs{display:none;}.page-title{font-size:24px;}}
+  </style>
+</head>
+<body>
+<div class="topbar-wrap">
+  <div class="topbar">
+    <a href="/index.html" class="logo">
+      <div class="logo-icon"><span class="material-symbols-outlined" style="font-size:20px;color:#fff;">restaurant</span></div>
+      SteadyPath
+    </a>
+    <nav class="nav-tabs">
+      <a href="/pages/patient/dashboard.html" class="nav-tab">Dashboard</a>
+      <a href="/pages/patient/my-progress.html" class="nav-tab">Progress</a>
+      <a href="/pages/patient/reports.html" class="nav-tab">Reports</a>
+      <a href="/pages/patient/settings.html" class="nav-tab active">Settings</a>
+    </nav>
+    <div class="topbar-actions">
+      <a href="/pages/patient/help.html" class="icon-btn" title="Help"><span class="material-symbols-outlined" style="font-size:20px;">help</span></a>
+      <button class="icon-btn" title="Notifications" onclick="window.location='/pages/patient/settings.html#notifications'"><span class="material-symbols-outlined" style="font-size:20px;">notifications</span></button>
+      <a href="/index.html" class="avatar" title="Logout">R</a>
+    </div>
+  </div>
+</div>
+<main class="main">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Settings</h1>
+      <p class="page-sub">Manage your profile, alerts and app preferences</p>
+    </div>
+    <button class="btn-primary" onclick="saveSettings()">
+      <span class="material-symbols-outlined" style="font-size:18px;color:#fff;">save</span>
+      Save Changes
+    </button>
+  </div>
+
+  <!-- Tab Switcher -->
+  <div style="display:flex;gap:4px;background:#F4F4F2;border-radius:9999px;padding:5px;width:fit-content;margin-bottom:24px;">
+    <button onclick="showTab('profile',this)" id="tab-profile" style="padding:8px 22px;border-radius:9999px;border:none;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;background:#111;color:#fff;">Profile</button>
+    <button onclick="showTab('notifications',this)" id="tab-notifications" style="padding:8px 22px;border-radius:9999px;border:none;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;color:var(--muted);background:transparent;">Notifications</button>
+    <button onclick="showTab('privacy',this)" id="tab-privacy" style="padding:8px 22px;border-radius:9999px;border:none;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;color:var(--muted);background:transparent;">Privacy</button>
+  </div>
+
+  <!-- Profile Tab -->
+  <div id="tab-profile-content">
+    <div style="display:grid;grid-template-columns:1fr 2fr;gap:20px;">
+      <!-- Avatar card -->
+      <div class="card-flat" style="padding:24px;text-align:center;">
+        <div style="width:90px;height:90px;border-radius:50%;background:linear-gradient(135deg,#16A34A,#3B82F6);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:36px;font-weight:800;color:#fff;">R</div>
+        <p style="font-size:18px;font-weight:800;margin-bottom:4px;">Robert Jenkins</p>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">Patient ID: #8821</p>
+        <span class="tag tag-green">Active Patient</span>
+        <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border);">
+          <button class="btn-secondary" style="width:100%;justify-content:center;padding:10px;" onclick="alert('Photo upload coming soon')">
+            <span class="material-symbols-outlined" style="font-size:16px;">photo_camera</span>
+            Change Photo
+          </button>
+        </div>
+      </div>
+      <!-- Form -->
+      <div class="card-flat" style="padding:24px;">
+        <div style="font-size:16px;font-weight:700;margin-bottom:20px;">Personal Information</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
+          <div>
+              <label style="display:block;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:0.5px;text-transform:uppercase;margin-bottom:6px;">Full Name</label>
+              <input type="text" value="Robert Jenkins" style="width:100%;padding:10px 14px;border:1.5px solid var(--border);border-radius:12px;font-size:14px;font-weight:500;font-family:inherit;outline:none;transition:border-color 0.2s;" onfocus="this.style.borderColor='#111'" onblur="this.style.borderColor='var(--border)'"/>
+            </div><div>
+              <label style="display:block;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:0.5px;text-transform:uppercase;margin-bottom:6px;">Date of Birth</label>
+              <input type="text" value="March 14, 1955" style="width:100%;padding:10px 14px;border:1.5px solid var(--border);border-radius:12px;font-size:14px;font-weight:500;font-family:inherit;outline:none;transition:border-color 0.2s;" onfocus="this.style.borderColor='#111'" onblur="this.style.borderColor='var(--border)'"/>
+            </div><div>
+              <label style="display:block;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:0.5px;text-transform:uppercase;margin-bottom:6px;">Phone Number</label>
+              <input type="text" value="555-0192" style="width:100%;padding:10px 14px;border:1.5px solid var(--border);border-radius:12px;font-size:14px;font-weight:500;font-family:inherit;outline:none;transition:border-color 0.2s;" onfocus="this.style.borderColor='#111'" onblur="this.style.borderColor='var(--border)'"/>
+            </div><div>
+              <label style="display:block;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:0.5px;text-transform:uppercase;margin-bottom:6px;">Email Address</label>
+              <input type="text" value="robert.j@email.com" style="width:100%;padding:10px 14px;border:1.5px solid var(--border);border-radius:12px;font-size:14px;font-weight:500;font-family:inherit;outline:none;transition:border-color 0.2s;" onfocus="this.style.borderColor='#111'" onblur="this.style.borderColor='var(--border)'"/>
+            </div>
+        </div>
+        <div style="font-size:16px;font-weight:700;margin-bottom:16px;margin-top:8px;">Medical Information</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+          <div>
+              <label style="display:block;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:0.5px;text-transform:uppercase;margin-bottom:6px;">Diagnosis Year</label>
+              <input type="text" value="2018" style="width:100%;padding:10px 14px;border:1.5px solid var(--border);border-radius:12px;font-size:14px;font-weight:500;font-family:inherit;outline:none;transition:border-color 0.2s;" onfocus="this.style.borderColor='#111'" onblur="this.style.borderColor='var(--border)'"/>
+            </div><div>
+              <label style="display:block;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:0.5px;text-transform:uppercase;margin-bottom:6px;">Medication</label>
+              <input type="text" value="Levodopa 100mg" style="width:100%;padding:10px 14px;border:1.5px solid var(--border);border-radius:12px;font-size:14px;font-weight:500;font-family:inherit;outline:none;transition:border-color 0.2s;" onfocus="this.style.borderColor='#111'" onblur="this.style.borderColor='var(--border)'"/>
+            </div><div>
+              <label style="display:block;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:0.5px;text-transform:uppercase;margin-bottom:6px;">Device ID</label>
+              <input type="text" value="SP-88210" style="width:100%;padding:10px 14px;border:1.5px solid var(--border);border-radius:12px;font-size:14px;font-weight:500;font-family:inherit;outline:none;transition:border-color 0.2s;" onfocus="this.style.borderColor='#111'" onblur="this.style.borderColor='var(--border)'"/>
+            </div><div>
+              <label style="display:block;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:0.5px;text-transform:uppercase;margin-bottom:6px;">Care Level</label>
+              <input type="text" value="Moderate" style="width:100%;padding:10px 14px;border:1.5px solid var(--border);border-radius:12px;font-size:14px;font-weight:500;font-family:inherit;outline:none;transition:border-color 0.2s;" onfocus="this.style.borderColor='#111'" onblur="this.style.borderColor='var(--border)'"/>
+            </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notifications Tab -->
+  <div id="tab-notifications-content" style="display:none;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+      <div class="card-flat" style="padding:24px;">
+        <div style="font-size:16px;font-weight:700;margin-bottom:6px;">Alert Notifications</div>
+        <div style="font-size:13px;color:var(--muted);margin-bottom:20px;">Configure when and how you receive alerts</div>
+        
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--border);">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="width:40px;height:40px;border-radius:50%;background:var(--pink-bg);display:flex;align-items:center;justify-content:center;">
+              <span class="material-symbols-outlined" style="font-size:20px;color:#EC4899;">vibration</span>
+            </div>
+            <div>
+              <div style="font-size:14px;font-weight:700;">High Tremor Alerts</div>
+              <div style="font-size:12px;color:var(--muted);margin-top:1px;">Notify when tremor exceeds threshold</div>
+            </div>
+          </div>
+          <label class="toggle"><input type="checkbox" checked/><span class="slider"></span></label>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--border);">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="width:40px;height:40px;border-radius:50%;background:var(--blue-bg);display:flex;align-items:center;justify-content:center;">
+              <span class="material-symbols-outlined" style="font-size:20px;color:#3B82F6;">restaurant</span>
+            </div>
+            <div>
+              <div style="font-size:14px;font-weight:700;">Meal Reminders</div>
+              <div style="font-size:12px;color:var(--muted);margin-top:1px;">Daily reminders to log meals</div>
+            </div>
+          </div>
+          <label class="toggle"><input type="checkbox" checked/><span class="slider"></span></label>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--border);">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="width:40px;height:40px;border-radius:50%;background:var(--green-bg);display:flex;align-items:center;justify-content:center;">
+              <span class="material-symbols-outlined" style="font-size:20px;color:#22C55E;">trending_up</span>
+            </div>
+            <div>
+              <div style="font-size:14px;font-weight:700;">Weekly Progress</div>
+              <div style="font-size:12px;color:var(--muted);margin-top:1px;">Weekly summary of your progress</div>
+            </div>
+          </div>
+          <label class="toggle"><input type="checkbox" checked/><span class="slider"></span></label>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--border);">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="width:40px;height:40px;border-radius:50%;background:var(--amber-bg);display:flex;align-items:center;justify-content:center;">
+              <span class="material-symbols-outlined" style="font-size:20px;color:#D97706;">medical_services</span>
+            </div>
+            <div>
+              <div style="font-size:14px;font-weight:700;">Device Disconnected</div>
+              <div style="font-size:12px;color:var(--muted);margin-top:1px;">Alert when spoon loses connection</div>
+            </div>
+          </div>
+          <label class="toggle"><input type="checkbox" /><span class="slider"></span></label>
+        </div>
+      </div>
+      <div class="card-flat" style="padding:24px;">
+        <div style="font-size:16px;font-weight:700;margin-bottom:6px;">Recent Alerts</div>
+        <div style="font-size:13px;color:var(--muted);margin-bottom:20px;">Your last 5 system notifications</div>
+        
+        <div style="display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);">
+          <div style="width:36px;height:36px;border-radius:50%;background:var(--pink-bg);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <span class="material-symbols-outlined" style="font-size:18px;color:#EC4899;">vibration</span>
+          </div>
+          <div style="flex:1;">
+            <div style="font-size:13px;font-weight:700;">High tremor detected</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:2px;">Severity 4.8 during dinner · Oct 6, 7:10 PM</div>
+          </div>
+          <span class="tag tag-red" style="font-size:11px;padding:3px 9px;flex-shrink:0;">Severe</span>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);">
+          <div style="width:36px;height:36px;border-radius:50%;background:var(--blue-bg);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <span class="material-symbols-outlined" style="font-size:18px;color:#3B82F6;">restaurant</span>
+          </div>
+          <div style="flex:1;">
+            <div style="font-size:13px;font-weight:700;">Meal logged successfully</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:2px;">Breakfast · 18 min · 42 bites · Today 8:30 AM</div>
+          </div>
+          <span class="tag tag-blue" style="font-size:11px;padding:3px 9px;flex-shrink:0;">Info</span>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);">
+          <div style="width:36px;height:36px;border-radius:50%;background:var(--green-bg);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <span class="material-symbols-outlined" style="font-size:18px;color:#22C55E;">trending_up</span>
+          </div>
+          <div style="flex:1;">
+            <div style="font-size:13px;font-weight:700;">Weekly progress report ready</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:2px;">Stability improved by 8% · Oct 6</div>
+          </div>
+          <span class="tag tag-green" style="font-size:11px;padding:3px 9px;flex-shrink:0;">Good</span>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);">
+          <div style="width:36px;height:36px;border-radius:50%;background:var(--amber-bg);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <span class="material-symbols-outlined" style="font-size:18px;color:#D97706;">vibration</span>
+          </div>
+          <div style="flex:1;">
+            <div style="font-size:13px;font-weight:700;">Moderate tremor during lunch</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:2px;">Severity 3.5 · Yesterday 6:45 PM</div>
+          </div>
+          <span class="tag tag-amber" style="font-size:11px;padding:3px 9px;flex-shrink:0;">Warn</span>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);">
+          <div style="width:36px;height:36px;border-radius:50%;background:var(--green-bg);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <span class="material-symbols-outlined" style="font-size:18px;color:#22C55E;">check_circle</span>
+          </div>
+          <div style="flex:1;">
+            <div style="font-size:13px;font-weight:700;">Device synced successfully</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:2px;">SteadyPath Spoon SP-88210 · Today 8:25 AM</div>
+          </div>
+          <span class="tag tag-blue" style="font-size:11px;padding:3px 9px;flex-shrink:0;">Info</span>
+        </div>
+        <button class="btn-secondary" style="width:100%;justify-content:center;margin-top:16px;padding:10px;" onclick="alert('Full notification history coming soon')">View All Alerts</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Privacy Tab -->
+  <div id="tab-privacy-content" style="display:none;">
+    <div class="card-flat" style="padding:24px;max-width:700px;">
+      <div style="font-size:16px;font-weight:700;margin-bottom:20px;">Privacy &amp; Data</div>
+      
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--border);">
+        <div>
+          <div style="font-size:14px;font-weight:700;">Share anonymized data for research</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px;">Help improve Parkinson's care globally</div>
+        </div>
+        <label class="toggle"><input type="checkbox" checked/><span class="slider"></span></label>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--border);">
+        <div>
+          <div style="font-size:14px;font-weight:700;">Allow clinical data export</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px;">Enable your care team to download reports</div>
+        </div>
+        <label class="toggle"><input type="checkbox" checked/><span class="slider"></span></label>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--border);">
+        <div>
+          <div style="font-size:14px;font-weight:700;">Location tracking</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px;">Used only for caregiver check-in feature</div>
+        </div>
+        <label class="toggle"><input type="checkbox" /><span class="slider"></span></label>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--border);">
+        <div>
+          <div style="font-size:14px;font-weight:700;">Marketing communications</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px;">Receive product updates and health tips</div>
+        </div>
+        <label class="toggle"><input type="checkbox" /><span class="slider"></span></label>
+      </div>
+      <div style="margin-top:24px;display:flex;gap:12px;">
+        <button class="btn-secondary" style="padding:10px 20px;font-size:13px;" onclick="alert('Downloading your data...')">
+          <span class="material-symbols-outlined" style="font-size:16px;">download</span>
+          Download My Data
+        </button>
+        <button style="display:flex;align-items:center;gap:8px;background:#FEE2E2;color:var(--red);border:none;border-radius:9999px;padding:10px 20px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;" onclick="if(confirm('Are you sure you want to delete your account? This cannot be undone.'))alert('Account deletion requested.')">
+          <span class="material-symbols-outlined" style="font-size:16px;color:var(--red);">delete_forever</span>
+          Delete Account
+        </button>
+      </div>
+    </div>
+  </div>
+</main>
+<script>
+  function showTab(name,btn){
+    ['profile','notifications','privacy'].forEach(t=>{
+      document.getElementById('tab-'+t+'-content').style.display='none';
+      document.getElementById('tab-'+t).style.background='transparent';
+      document.getElementById('tab-'+t).style.color='var(--muted)';
+    });
+    document.getElementById('tab-'+name+'-content').style.display='block';
+    btn.style.background='#111';btn.style.color='#fff';
+  }
+  function saveSettings(){
+    const btn=document.querySelector('.btn-primary');
+    btn.innerHTML='<span class="material-symbols-outlined" style="font-size:18px;color:#fff;">check</span> Saved!';
+    btn.style.background='var(--green)';
+    setTimeout(()=>{btn.innerHTML='<span class="material-symbols-outlined" style="font-size:18px;color:#fff;">save</span> Save Changes';btn.style.background='#111';},2000);
+  }
+  // Auto-switch to notifications tab if hash
+  if(window.location.hash==='#notifications'){showTab('notifications',document.getElementById('tab-notifications'));}
+</script>
+
+<!-- SPA Transitions -->
+<script>
+  function initNavPill() {
+    const tabs = document.querySelector('.nav-tabs');
+    if (!tabs) return;
+    let pill = tabs.querySelector('.nav-pill');
+    if (!pill) {
+      pill = document.createElement('div');
+      pill.className = 'nav-pill';
+      tabs.appendChild(pill);
+    }
+    const active = tabs.querySelector('.nav-tab.active');
+    if (active) {
+      pill.style.width = active.offsetWidth + 'px';
+      pill.style.transform = `translateX(${active.offsetLeft}px)`;
+    }
+
+    const links = Array.from(tabs.querySelectorAll('.nav-tab'));
+    links.forEach((link, index) => {
+      const newLink = link.cloneNode(true);
+      link.parentNode.replaceChild(newLink, link);
+      
+      newLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        const href = newLink.getAttribute('href');
+        if (newLink.classList.contains('active') || !href) return;
+
+        const currentActiveIndex = links.findIndex(l => document.querySelector('.nav-tab.active').getAttribute('href') === l.getAttribute('href'));
+        const isGoingRight = index > currentActiveIndex;
+
+        // Move pill immediately
+        document.querySelectorAll('.nav-tab').forEach(l => l.classList.remove('active'));
+        newLink.classList.add('active');
+        pill.style.width = newLink.offsetWidth + 'px';
+        pill.style.transform = `translateX(${newLink.offsetLeft}px)`;
+
+        // Animate main out
+        const main = document.querySelector('main.main');
+        if (main) {
+          main.classList.add(isGoingRight ? 'slide-left-out' : 'slide-right-out');
+        }
+
+        // Wait for slide out to finish (300ms)
+        setTimeout(async () => {
+          try {
+            const res = await fetch(href);
+            const text = await res.text();
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(text, 'text/html');
+            
+            const newMain = doc.querySelector('main.main');
+            if (newMain && main) {
+              // Set up initial state for slide in without animation
+              main.className = 'main no-transition ' + (isGoingRight ? 'slide-left-in' : 'slide-right-in');
+              main.innerHTML = newMain.innerHTML;
+              
+              // Force reflow
+              void main.offsetWidth;
+              
+              // Remove no-transition and trigger slide in animation
+              main.className = 'main';
+              
+              // Execute any scripts in the new content
+              const scripts = main.querySelectorAll('script');
+              scripts.forEach(s => {
+                const newScript = document.createElement('script');
+                newScript.textContent = s.textContent;
+                document.body.appendChild(newScript);
+              });
+              
+              // Update URL and Title
+              history.pushState(null, '', href);
+              document.title = doc.title;
+            } else {
+              window.location.href = href;
+            }
+          } catch(err) {
+            window.location.href = href;
+          }
+        }, 300); 
+      });
+    });
+  }
+
+  window.addEventListener('popstate', () => window.location.reload());
+  
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initNavPill);
+  } else {
+    initNavPill();
+  }
+</script>
+</body></html>

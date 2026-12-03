@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SteadyPath - Parkinson's Smart Spoon</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-surface": "#2e3132",
+                    "error-container": "#ffdad6",
+                    "secondary": "#196c40",
+                    "tertiary-container": "#8b5c2c",
+                    "on-background": "#191c1d",
+                    "secondary-fixed-dim": "#88d7a1",
+                    "on-primary-fixed-variant": "#004e5d",
+                    "outline-variant": "#bfc8cb",
+                    "primary-fixed": "#aeecff",
+                    "outline": "#70787b",
+                    "on-secondary-container": "#1f7044",
+                    "on-tertiary": "#ffffff",
+                    "on-tertiary-container": "#ffdfc5",
+                    "surface-variant": "#e1e3e4",
+                    "on-error-container": "#93000a",
+                    "tertiary": "#6f4516",
+                    "inverse-primary": "#92d0e2",
+                    "secondary-container": "#a1f1b9",
+                    "on-surface-variant": "#40484b",
+                    "background": "#f8f9fb",
+                    "surface-container-high": "#e7e8e9",
+                    "surface": "#f8f9fb",
+                    "tertiary-fixed": "#ffdcbf",
+                    "primary-fixed-dim": "#92d0e2",
+                    "primary-container": "#2d6e7e",
+                    "tertiary-fixed-dim": "#f7ba82",
+                    "surface-bright": "#f8f9fb",
+                    "on-secondary-fixed": "#00210f",
+                    "primary": "#075665",
+                    "on-primary-fixed": "#001f26",
+                    "on-tertiary-fixed": "#2d1600",
+                    "on-error": "#ffffff",
+                    "on-primary-container": "#b4eeff",
+                    "surface-dim": "#d8dadb",
+                    "on-surface": "#191c1d",
+                    "secondary-fixed": "#a4f4bc",
+                    "error": "#ba1a1a",
+                    "on-tertiary-fixed-variant": "#663d0f",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-fixed-variant": "#00522c",
+                    "on-primary": "#ffffff",
+                    "surface-tint": "#246676",
+                    "surface-container": "#eceeef",
+                    "inverse-on-surface": "#eff1f2",
+                    "surface-container-highest": "#e1e3e4",
+                    "surface-container-low": "#f2f4f5",
+                    "surface-container-lowest": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "section-gap": "40px",
+                    "unit": "8px",
+                    "container-padding": "24px",
+                    "gutter": "16px",
+                    "touch-target-min": "56px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "label-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-lg": ["16px", {"lineHeight": "24px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                    "body-md": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "body-lg": ["20px", {"lineHeight": "30px", "fontWeight": "400"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* Subtle fade-in animation for elements */
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .delay-100 { animation-delay: 100ms; }
+        .delay-200 { animation-delay: 200ms; }
+        .delay-300 { animation-delay: 300ms; }
+        
+        /* Smooth focus rings for accessibility */
+        *:focus-visible {
+            outline: 3px solid #075665; /* primary color */
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar -->
+<nav class="sticky top-0 z-50 bg-surface border-b border-outline-variant transition-colors duration-300 w-full px-container-padding h-touch-target-min" id="topNav">
+<div class="flex justify-between items-center max-w-7xl mx-auto h-full">
+<!-- Brand -->
+<a class="flex items-center gap-2 group" href="#">
+<span class="material-symbols-outlined text-primary text-3xl group-hover:scale-105 transition-transform icon-fill">restaurant</span>
+<span class="font-headline-md text-headline-md text-primary">SteadyPath</span>
+</a>
+<!-- Desktop Nav Links -->
+<div class="hidden md:flex items-center space-x-8">
+<a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors" href="#features">Features</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors" href="#about">About</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors" href="#support">Support</a>
+</div>
+<!-- Actions -->
+<div class="hidden md:flex items-center space-x-4">
+<a class="font-label-lg text-label-lg text-primary hover:text-primary-container transition-colors h-touch-target-min flex items-center px-4 rounded-lg hover:bg-surface-container-low" href="/pages/auth/auth.html">Login</a>
+<a class="bg-primary text-on-primary font-label-lg text-label-lg px-6 h-touch-target-min rounded-full flex items-center justify-center hover:bg-surface-tint transition-colors shadow-sm" href="/pages/auth/auth.html">Get Started</a>
+</div>
+<!-- Mobile Menu Button -->
+<button aria-label="Open Menu" class="md:hidden text-primary p-2 rounded-lg hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-2xl">menu</span>
+</button>
+</div>
+</nav>
+<main class="flex-1 bg-surface">
+<div class="max-w-4xl mx-auto py-16 px-6 space-y-8 min-h-screen">
+  <h1 class="font-display-lg text-4xl font-bold text-on-surface">Accessibility Statement</h1>
+  <div class="prose prose-lg text-on-surface-variant max-w-none space-y-6">
+    <p>We are committed to making our website accessible to everyone, including individuals with disabilities.</p>
+    <h2 class="text-2xl font-bold text-on-surface mt-8">Conformance Status</h2>
+    <p>We strive to conform to WCAG 2.1 level AA standards.</p>
+  </div>
+</div></main>
+<!-- Footer -->
+<footer class="bg-surface-container-highest border-t border-outline-variant w-full py-section-gap px-container-padding flex flex-col md:flex-row justify-between items-center mx-auto" style="max-width: 100%;">
+<div class="max-w-7xl mx-auto w-full flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface icon-fill">restaurant</span>
+<span class="font-headline-md text-on-surface">SteadyPath</span>
+</div>
+<div class="flex flex-wrap justify-center gap-6">
+<a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors" href="/pages/legal/privacy-policy.html">Privacy Policy</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors" href="/pages/legal/terms-of-service.html">Terms of Service</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors" href="/pages/legal/accessibility-statement.html">Accessibility Statement</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors" href="/pages/legal/contact-support.html">Contact Support</a>
+</div>
+<p class="font-body-md text-sm text-on-surface-variant">© 2024 SteadyPath Parkinson's Care. All rights reserved.</p>
+</div>
+</footer>
+</body></html>

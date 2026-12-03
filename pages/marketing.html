@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>SteadyPath - Parkinson's Smart Spoon</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-surface": "#2e3132",
+                        "error-container": "#ffdad6",
+                        "secondary": "#196c40",
+                        "tertiary-container": "#8b5c2c",
+                        "on-background": "#191c1d",
+                        "secondary-fixed-dim": "#88d7a1",
+                        "on-primary-fixed-variant": "#004e5d",
+                        "outline-variant": "#bfc8cb",
+                        "primary-fixed": "#aeecff",
+                        "outline": "#70787b",
+                        "on-secondary-container": "#1f7044",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-container": "#ffdfc5",
+                        "surface-variant": "#e1e3e4",
+                        "on-error-container": "#93000a",
+                        "tertiary": "#6f4516",
+                        "inverse-primary": "#92d0e2",
+                        "secondary-container": "#a1f1b9",
+                        "on-surface-variant": "#40484b",
+                        "background": "#f8f9fb",
+                        "surface-container-high": "#e7e8e9",
+                        "surface": "#f8f9fb",
+                        "tertiary-fixed": "#ffdcbf",
+                        "primary-fixed-dim": "#92d0e2",
+                        "primary-container": "#2d6e7e",
+                        "tertiary-fixed-dim": "#f7ba82",
+                        "surface-bright": "#f8f9fb",
+                        "on-secondary-fixed": "#00210f",
+                        "primary": "#075665",
+                        "on-primary-fixed": "#001f26",
+                        "on-tertiary-fixed": "#2d1600",
+                        "on-error": "#ffffff",
+                        "on-primary-container": "#b4eeff",
+                        "surface-dim": "#d8dadb",
+                        "on-surface": "#191c1d",
+                        "secondary-fixed": "#a4f4bc",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed-variant": "#663d0f",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed-variant": "#00522c",
+                        "on-primary": "#ffffff",
+                        "surface-tint": "#246676",
+                        "surface-container": "#eceeef",
+                        "inverse-on-surface": "#eff1f2",
+                        "surface-container-highest": "#e1e3e4",
+                        "surface-container-low": "#f2f4f5",
+                        "surface-container-lowest": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "section-gap": "40px",
+                        "unit": "8px",
+                        "container-padding": "24px",
+                        "gutter": "16px",
+                        "touch-target-min": "56px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                        "body-md": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+                        "body-lg": ["20px", { "lineHeight": "30px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .icon-fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        /* Subtle fade-in animation for elements */
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .delay-100 {
+            animation-delay: 100ms;
+        }
+
+        .delay-200 {
+            animation-delay: 200ms;
+        }
+
+        .delay-300 {
+            animation-delay: 300ms;
+        }
+
+        /* Smooth focus rings for accessibility */
+        *:focus-visible {
+            outline: 3px solid #075665;
+            /* primary color */
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-surface text-on-surface font-body-md antialiased selection:bg-primary-container selection:text-on-primary-container">
+    <!-- TopNavBar -->
+    <nav class="sticky top-0 z-50 bg-surface border-b border-outline-variant transition-colors duration-300 w-full px-container-padding h-touch-target-min"
+        id="topNav">
+        <div class="flex justify-between items-center max-w-7xl mx-auto h-full">
+            <!-- Brand -->
+            <a class="flex items-center gap-2 group" href="#">
+                <span
+                    class="material-symbols-outlined text-primary text-3xl group-hover:scale-105 transition-transform icon-fill">restaurant</span>
+                <span class="font-headline-md text-headline-md text-primary">SteadyPath</span>
+            </a>
+            <!-- Desktop Nav Links -->
+            <div class="hidden md:flex items-center space-x-8">
+                <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors"
+                    href="#features">Features</a>
+                <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors"
+                    href="#about">About</a>
+                <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors"
+                    href="#support">Support</a>
+            </div>
+            <!-- Actions -->
+            <div class="hidden md:flex items-center space-x-4">
+                <a class="font-label-lg text-label-lg text-primary hover:text-primary-container transition-colors h-touch-target-min flex items-center px-4 rounded-lg hover:bg-surface-container-low"
+                    href="/pages/auth/auth.html">Login</a>
+                <a class="bg-primary text-on-primary font-label-lg text-label-lg px-6 h-touch-target-min rounded-full flex items-center justify-center hover:bg-surface-tint transition-colors shadow-sm"
+                    href="/pages/auth/auth.html">Get Started</a>
+            </div>
+            <!-- Mobile Menu Button -->
+            <button aria-label="Open Menu"
+                class="md:hidden text-primary p-2 rounded-lg hover:bg-surface-container-low transition-colors">
+                <span class="material-symbols-outlined text-2xl">menu</span>
+            </button>
+        </div>
+    </nav>
+    <main>
+        <!-- Hero Section -->
+        <section class="relative pt-24 pb-32 overflow-hidden px-container-padding bg-surface-container-lowest">
+            <!-- Subtle background pattern using gradient -->
+            <div
+                class="absolute inset-0 bg-[radial-gradient(#e1e3e4_1px,transparent_1px)] [background-size:24px_24px] opacity-30 z-0">
+            </div>
+            <div class="max-w-7xl mx-auto relative z-10 grid md:grid-cols-2 gap-16 items-center">
+                <div class="flex flex-col space-y-8 fade-in-up">
+                    <div
+                        class="inline-flex items-center space-x-2 bg-primary-container text-on-primary-container px-4 py-2 rounded-full w-fit">
+                        <span class="material-symbols-outlined text-sm icon-fill">vital_signs</span>
+                        <span class="font-label-lg text-sm font-semibold tracking-wide uppercase">New Technology</span>
+                    </div>
+                    <h1 class="font-display-lg text-display-lg text-on-surface">
+                        Helping Parkinson's Patients Eat More <span class="text-primary">Comfortably</span> and <span
+                            class="text-primary">Independently</span>.
+                    </h1>
+                    <p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl leading-relaxed">
+                        A smart, self-balancing spoon engineered with real-time tremor counteraction and eating pattern
+                        monitoring. Regain confidence at the dining table.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                        <a class="bg-primary text-on-primary font-label-lg text-label-lg h-touch-target-min px-8 rounded-full flex items-center justify-center hover:bg-surface-tint transition-colors shadow-sm group"
+                            href="#order">
+                            Order SteadyPath
+                            <span
+                                class="material-symbols-outlined ml-2 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                        </a>
+                        <a class="border-2 border-outline text-on-surface font-label-lg text-label-lg h-touch-target-min px-8 rounded-full flex items-center justify-center hover:bg-surface-container transition-colors"
+                            href="#how-it-works">
+                            How it Works
+                        </a>
+                    </div>
+                </div>
+                <div class="relative fade-in-up delay-200">
+                    <!-- High quality image placeholder for the smart spoon in use -->
+                    <div
+                        class="aspect-square rounded-3xl overflow-hidden border border-outline-variant shadow-[0_20px_40px_-15px_rgba(0,0,0,0.05)] bg-surface-container-lowest relative group">
+                        <img alt="SteadyPath Smart Spoon in use"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                            data-alt="A modern, sleek medical smart spoon resting on a clean, light wood dining table. The device has a soft-touch teal handle and a polished silver spoon bowl. The setting is bright, warm, and inviting, with soft morning light creating a calm, supportive atmosphere. A bowl of oatmeal sits nearby. The overall aesthetic is professional healthcare meets approachable consumer tech."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWk3JNwsVndKvZxaLAr1ARwtgYmxaBaFXaIs9cmt4ZvwfSx375KpAb85g6uP3wZtq0zdzrlxHVpldh0kTv57ss3mjNL0IuQtUPONip0y9zAN2Q9n9TqIlM8_922wNKlD9pBcWEFHOFpmfbVOlc6TprQBCexut0CCHSqMaNq3lVEUsit2yUzd7fLztCzKxFPXv8_FGz7onXDaTMq_XB3pUilkG4ZS8YL--lolkn2JSojJrodF1xNen20etJ75jkjNmj-XDsNF7c9dRM" />
+                        <!-- Floating metric card -->
+                        <div
+                            class="absolute bottom-6 left-6 bg-surface/90 backdrop-blur-md border border-outline-variant p-4 rounded-xl flex items-center space-x-4 shadow-sm">
+                            <div class="bg-secondary-container text-on-secondary-container p-2 rounded-full">
+                                <span class="material-symbols-outlined icon-fill">check_circle</span>
+                            </div>
+                            <div>
+                                <p class="font-label-lg text-label-lg text-on-surface">Tremor Stabilization</p>
+                                <p class="font-body-md text-sm text-secondary font-medium">Active &amp; Steady</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Features Bento Grid -->
+        <section class="py-32 px-container-padding bg-surface" id="features">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center max-w-3xl mx-auto mb-16 fade-in-up">
+                    <h2 class="font-headline-lg text-headline-lg text-on-surface mb-4">Intelligent Support for Every
+                        Meal</h2>
+                    <p class="font-body-lg text-body-lg text-on-surface-variant">Advanced sensors and elegant design
+                        work seamlessly to counteract tremors, while gathering vital data to share with your care team.
+                    </p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-6 auto-rows-[minmax(250px,auto)]">
+                    <!-- Feature 1: Large Span -->
+                    <div
+                        class="md:col-span-2 bg-surface-container-lowest border border-outline-variant rounded-3xl p-8 flex flex-col justify-between group hover:border-primary/30 transition-colors fade-in-up">
+                        <div class="flex justify-between items-start mb-8">
+                            <div class="bg-primary-container/20 text-primary p-4 rounded-2xl">
+                                <span class="material-symbols-outlined text-3xl icon-fill">vibration</span>
+                            </div>
+                            <span
+                                class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-sm font-medium">Core
+                                Feature</span>
+                        </div>
+                        <div>
+                            <h3 class="font-headline-md text-headline-md text-on-surface mb-3">Active Tremor Monitoring
+                                &amp; Counteraction</h3>
+                            <p class="font-body-md text-on-surface-variant leading-relaxed">The built-in micro-motors
+                                detect hand tremors instantly and adjust the spoon attachment in the opposite direction,
+                                keeping food steady and spills to a minimum.</p>
+                        </div>
+                    </div>
+                    <!-- Feature 2: Small -->
+                    <div
+                        class="bg-surface-container-lowest border border-outline-variant rounded-3xl p-8 flex flex-col justify-between group hover:border-primary/30 transition-colors fade-in-up delay-100">
+                        <div class="bg-tertiary-container/20 text-tertiary p-4 rounded-2xl w-fit mb-8">
+                            <span class="material-symbols-outlined text-3xl icon-fill">query_stats</span>
+                        </div>
+                        <div>
+                            <h3 class="font-headline-md text-xl font-semibold text-on-surface mb-2">Eating Behavior
+                                Analysis</h3>
+                            <p class="font-body-md text-sm text-on-surface-variant">Track meal duration, bite size, and
+                                frequency to ensure proper nutritional intake over time.</p>
+                        </div>
+                    </div>
+
+                    <!-- Feature 4: Medium Span -->
+                    <div
+                        class="md:col-span-2 bg-surface-container-low border border-outline-variant rounded-3xl p-8 flex items-center gap-8 overflow-hidden group hover:border-primary/30 transition-colors fade-in-up delay-300">
+                        <div class="flex-1">
+                            <div class="bg-primary/10 text-primary p-4 rounded-2xl w-fit mb-6">
+                                <span class="material-symbols-outlined text-3xl icon-fill">monitoring</span>
+                            </div>
+                            <h3 class="font-headline-md text-headline-md text-on-surface mb-3">Long-term Progress
+                                Tracking</h3>
+                            <p class="font-body-md text-on-surface-variant">The companion app visualizes your tremor
+                                intensity over weeks and months, helping you and your doctor understand the
+                                effectiveness of medication timing.</p>
+                        </div>
+                        <div
+                            class="hidden sm:block flex-1 h-full min-h-[200px] rounded-xl overflow-hidden border border-outline-variant bg-surface-container-lowest relative">
+                            <!-- Abstract UI visualization of a chart -->
+                            <img alt="Progress tracking app interface" class="w-full h-full object-cover"
+                                data-alt="A clean, minimalist mobile app interface displayed on a white background. The screen shows a smooth, teal-colored line graph tracking tremor reduction over time. The design uses plenty of whitespace, large legible typography, and rounded cards, typical of modern high-end healthcare dashboards. Light mode aesthetic."
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFzLaq4bFiyD2jRkA1QuNATTsXKrrEA-Wo81w3Fh171udFjqXQeHYPB5ul3v0d1tBFMjz9EqHXk42qyB92fPX7HW6qU7Ua4NSIJHTnzhiBvNbM82K_MWcrTsYdqDVpth-TN-s-EhKa1f4a1NFydG093CM-AKGntA3qSyKxwiX_8oTVsTfSo7dkjo6sF9RbgaPbEOQOIOIid36Z7Fv4_SuHp2U9-Le6LyETie3qo8zZWSrHVO2lyyIZYMLXSMwCXYcPFK_msFweI2r4" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- Footer -->
+    <footer
+        class="bg-surface-container-highest border-t border-outline-variant w-full py-section-gap px-container-padding flex flex-col md:flex-row justify-between items-center mx-auto"
+        style="max-width: 100%;">
+        <div class="max-w-7xl mx-auto w-full flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-on-surface icon-fill">restaurant</span>
+                <span class="font-headline-md text-on-surface">SteadyPath</span>
+            </div>
+            <div class="flex flex-wrap justify-center gap-6">
+                <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors"
+                    href="/pages/legal/privacy-policy.html">Privacy Policy</a>
+                <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors"
+                    href="/pages/legal/terms-of-service.html">Terms of Service</a>
+                <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors"
+                    href="/pages/legal/accessibility-statement.html">Accessibility Statement</a>
+                <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors"
+                    href="/pages/legal/contact-support.html">Contact Support</a>
+            </div>
+            <p class="font-body-md text-sm text-on-surface-variant">© 2024 SteadyPath Parkinson's Care. All rights
+                reserved.</p>
+        </div>
+    </footer>
+</body>
+
+</html>

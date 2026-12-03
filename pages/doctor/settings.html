@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SteadyPath Platform - Doctor Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline-variant": "#bfc8cb",
+                        "secondary-container": "#a1f1b9",
+                        "error": "#ba1a1a",
+                        "on-secondary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "tertiary-container": "#8b5c2c",
+                        "on-tertiary-container": "#ffdfc5",
+                        "inverse-surface": "#2e3132",
+                        "tertiary-fixed": "#ffdcbf",
+                        "surface-tint": "#246676",
+                        "on-secondary-container": "#1f7044",
+                        "surface-container": "#eceeef",
+                        "surface-container-high": "#e7e8e9",
+                        "background": "#f8f9fb",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#40484b",
+                        "secondary": "#196c40",
+                        "surface-dim": "#d8dadb",
+                        "error-container": "#ffdad6",
+                        "on-primary": "#ffffff",
+                        "outline": "#70787b",
+                        "on-secondary-fixed": "#00210f",
+                        "secondary-fixed": "#a4f4bc",
+                        "on-background": "#191c1d",
+                        "secondary-fixed-dim": "#88d7a1",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed-variant": "#00522c",
+                        "primary-container": "#2d6e7e",
+                        "on-tertiary-fixed": "#2d1600",
+                        "surface-variant": "#e1e3e4",
+                        "primary-fixed": "#aeecff",
+                        "tertiary-fixed-dim": "#f7ba82",
+                        "inverse-on-surface": "#eff1f2",
+                        "on-error": "#ffffff",
+                        "on-primary-container": "#b4eeff",
+                        "surface-container-highest": "#e1e3e4",
+                        "surface-bright": "#f8f9fb",
+                        "tertiary": "#6f4516",
+                        "primary-fixed-dim": "#92d0e2",
+                        "on-tertiary-fixed-variant": "#663d0f",
+                        "on-primary-fixed": "#001f26",
+                        "on-surface": "#191c1d",
+                        "inverse-primary": "#92d0e2",
+                        "surface": "#f8f9fb",
+                        "surface-container-low": "#f2f4f5",
+                        "primary": "#075665",
+                        "on-primary-fixed-variant": "#004e5d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "touch-target-min": "56px",
+                        "section-gap": "40px",
+                        "unit": "8px",
+                        "container-padding": "24px"
+                    },
+                    "fontFamily": {
+                        "label-lg": ["Inter", "sans-serif"],
+                        "headline-lg-mobile": ["Inter", "sans-serif"],
+                        "body-md": ["Inter", "sans-serif"],
+                        "headline-lg": ["Inter", "sans-serif"],
+                        "headline-md": ["Inter", "sans-serif"],
+                        "display-lg": ["Inter", "sans-serif"],
+                        "body-lg": ["Inter", "sans-serif"],
+                        "sans": ["Inter", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen antialiased">
+<div class="relative flex h-auto min-h-screen w-full flex-col bg-background group/design-root overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col md:flex-row">
+<!-- Left Sidebar (Shared Nav equivalent logic) -->
+<aside class="flex w-full md:w-64 flex-col justify-between bg-surface-container-lowest border-r border-outline-variant p-4 md:min-h-screen sticky top-0 shrink-0">
+<div class="flex flex-col gap-6">
+<!-- Brand -->
+<div class="flex items-center gap-3 px-2 py-3">
+<div class="size-8 text-primary">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M39.475 21.6262C40.358 21.4363 40.6863 21.5589 40.7581 21.5934C40.7876 21.655 40.8547 21.857 40.8082 22.3336C40.7408 23.0255 40.4502 24.0046 39.8572 25.2301C38.6799 27.6631 36.5085 30.6631 33.5858 33.5858C30.6631 36.5085 27.6632 38.6799 25.2301 39.8572C24.0046 40.4502 23.0255 40.7407 22.3336 40.8082C21.8571 40.8547 21.6551 40.7875 21.5934 40.7581C21.5589 40.6863 21.4363 40.358 21.6262 39.475C21.8562 38.4054 22.4689 36.9657 23.5038 35.2817C24.7575 33.2417 26.5497 30.9744 28.7621 28.762C30.9744 26.5497 33.2417 24.7574 35.2817 23.5037C36.9657 22.4689 38.4054 21.8562 39.475 21.6262ZM4.41189 29.2403L18.7597 43.5881C19.8813 44.7097 21.4027 44.9179 22.7217 44.7893C24.0585 44.659 25.5148 44.1631 26.9723 43.4579C29.9052 42.0387 33.2618 39.5667 36.4142 36.4142C39.5667 33.2618 42.0387 29.9052 43.4579 26.9723C44.1631 25.5148 44.659 24.0585 44.7893 22.7217C44.9179 21.4027 44.7097 19.8813 43.5881 18.7597L29.2403 4.41187C27.8527 3.02428 25.8765 3.02573 24.2861 3.36776C22.6081 3.72863 20.7334 4.58419 18.8396 5.74801C16.4978 7.18716 13.9881 9.18353 11.5858 11.5858C9.18354 13.988 7.18717 16.4978 5.74802 18.8396C4.58421 20.7334 3.72865 22.6081 3.36778 24.2861C3.02574 25.8765 3.02429 27.8527 4.41189 29.2403Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h2 class="text-on-background text-lg font-bold leading-tight tracking-[-0.015em]">SteadyPath</h2>
+</div>
+<!-- User Profile -->
+<div class="flex gap-3 px-2">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-12 shadow-sm" data-alt="A professional headshot of a middle-aged male doctor with a warm, reassuring smile. He is wearing a white medical coat over a light blue collared shirt. The background is a softly blurred, modern clinic setting with plenty of natural light. High-key lighting emphasizes a clean, trustworthy medical aesthetic typical of a healthcare platform." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBaGJIjFS_r4sMVy3MN397ll9gFvkuAlC1SGEoD_VKO4Wnj_NiK8bFCnSKI4GHkCX91FFj3puFjJjPScpQPZZQ6dxXT9Jk02MhjdtoyNoSSLBXlINzvGoan8zh4XgsE5sI1orpICMdectIN1AZQllYggtjKbUgMdjJXsUym_J9Ym3g32dQ4TZeTJfAwjxowJYUuK9u87qUktL9N7oWAOX2Mszkofkh5YBpwfNdti0xizb9_6LxVdW2shqBRjFlghaYw8MM25v7e8Y3J')"></div>
+<div class="flex flex-col justify-center">
+<h1 class="text-on-background text-base font-semibold leading-normal">Dr. Smith</h1>
+<p class="text-on-surface-variant text-sm font-medium leading-normal">Neurologist</p>
+</div>
+</div>
+<!-- Navigation -->
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-surface-container-high text-on-background transition-colors hover:bg-surface-container-highest" href="/pages/doctor/dashboard.html">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="text-sm font-semibold leading-normal">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-background transition-colors" href="/pages/doctor/patients.html">
+<span class="material-symbols-outlined">group</span>
+<span class="text-sm font-medium leading-normal">Patients</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-background transition-colors" href="/pages/doctor/analytics.html">
+<span class="material-symbols-outlined">bar_chart</span>
+<span class="text-sm font-medium leading-normal">Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-background transition-colors" href="/pages/doctor/settings.html">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-sm font-medium leading-normal">Settings</span>
+</a>
+</nav>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col min-w-0 bg-background overflow-y-auto pt-8 px-4 md:px-8">
+<div class="max-w-5xl mx-auto space-y-8 pb-32">
+  <header>
+    <h1 class="font-display-lg text-display-lg text-on-background">Clinic Settings</h1>
+    <p class="font-body-lg text-on-surface-variant">Manage your clinic profile, staff access, and billing.</p>
+  </header>
+  
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+     <div class="md:col-span-2 space-y-6">
+       <div class="card p-6 border border-outline-variant shadow-sm">
+         <h2 class="font-headline-md text-on-surface mb-4 border-b border-outline-variant pb-2">Clinic Information</h2>
+         <form class="space-y-5">
+           <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+             <div class="flex flex-col gap-1">
+               <label class="font-label-md text-on-surface font-bold">Clinic Name</label>
+               <input type="text" value="Neurology Associates" class="p-3 border border-outline-variant rounded-md bg-surface text-on-surface focus:border-primary outline-none transition-colors">
+             </div>
+             <div class="flex flex-col gap-1">
+               <label class="font-label-md text-on-surface font-bold">NPI Number</label>
+               <input type="text" value="1234567890" class="p-3 border border-outline-variant rounded-md bg-surface text-on-surface focus:border-primary outline-none transition-colors bg-surface-container-lowest" readonly>
+             </div>
+             <div class="flex flex-col gap-1 md:col-span-2">
+               <label class="font-label-md text-on-surface font-bold">Address</label>
+               <input type="text" value="123 Healthway Blvd, Suite 400" class="p-3 border border-outline-variant rounded-md bg-surface text-on-surface focus:border-primary outline-none transition-colors">
+             </div>
+           </div>
+           <button type="button" class="btn-primary mt-4">Save Changes</button>
+         </form>
+       </div>
+       
+       <div class="card p-6 border border-outline-variant shadow-sm bg-surface-container-lowest">
+         <h2 class="font-headline-md text-on-surface mb-4 border-b border-outline-variant pb-2">Billing & Subscription</h2>
+         <div class="flex items-center justify-between p-4 border border-primary/30 bg-primary-container/10 rounded-lg mb-4">
+            <div>
+               <p class="font-title-lg font-bold text-primary">Enterprise Clinic Tier</p>
+               <p class="text-sm text-on-surface-variant">Includes up to 500 patient active monitoring slots.</p>
+            </div>
+            <span class="text-2xl font-bold text-on-surface">$499<span class="text-sm font-normal text-on-surface-variant">/mo</span></span>
+         </div>
+         <div class="flex justify-between items-center py-3 border-b border-outline-variant border-dashed">
+            <span class="font-bold text-on-surface text-sm">Payment Method</span>
+            <div class="flex items-center gap-2"><span class="text-sm">Visa ending in 4242</span> <button class="text-primary text-xs font-bold uppercase hover:underline">Edit</button></div>
+         </div>
+         <div class="flex justify-between items-center py-3">
+            <span class="font-bold text-on-surface text-sm">Next Invoice</span>
+            <span class="text-sm text-on-surface-variant">Nov 1st, 2026</span>
+         </div>
+       </div>
+     </div>
+     
+     <div class="space-y-6">
+       <div class="card p-6 border border-outline-variant shadow-sm">
+         <h2 class="font-headline-md text-on-surface mb-4 border-b border-outline-variant pb-2">Staff Access</h2>
+         <div class="space-y-2">
+           <div class="flex justify-between items-center p-3 hover:bg-surface-container-low rounded-lg transition-colors border border-outline-variant">
+             <div class="flex items-center gap-3">
+               <span class="material-symbols-outlined text-primary">person</span>
+               <span class="font-title-md font-bold text-on-surface">Dr. Sarah Jenkins</span>
+             </div>
+             <span class="bg-primary-container text-primary px-3 py-1 text-xs rounded-full font-bold">Admin</span>
+           </div>
+           <div class="flex justify-between items-center p-3 hover:bg-surface-container-low rounded-lg transition-colors border border-outline-variant">
+             <div class="flex items-center gap-3">
+               <span class="material-symbols-outlined text-secondary">person</span>
+               <span class="font-title-md text-on-surface">Nurse Adams</span>
+             </div>
+             <span class="bg-secondary-container text-secondary px-3 py-1 text-xs rounded-full font-bold">Staff</span>
+           </div>
+           <button class="w-full mt-4 py-2 bg-surface text-primary border border-primary rounded font-bold text-sm hover:bg-primary-container transition-colors flex items-center justify-center gap-2"><span class="material-symbols-outlined">person_add</span> Invite Staff</button>
+         </div>
+       </div>
+       
+       <div class="card p-6 border border-outline-variant shadow-sm">
+         <h2 class="font-headline-md text-on-surface mb-4 border-b border-outline-variant pb-2">Alert Routing</h2>
+         <p class="text-sm text-on-surface-variant mb-4">Choose who receives emergency notifications for critical patient events.</p>
+         <div class="space-y-3">
+            <label class="flex items-center justify-between">
+               <span class="font-bold text-sm">Critical Tremor Spikes</span>
+               <select class="border border-outline-variant rounded p-1 text-sm bg-surface"><option>All Admins</option><option>Dr. Jenkins Only</option></select>
+            </label>
+            <label class="flex items-center justify-between">
+               <span class="font-bold text-sm">Low Compliance Warning</span>
+               <select class="border border-outline-variant rounded p-1 text-sm bg-surface"><option>Nurse Adams</option><option>All Staff</option></select>
+            </label>
+         </div>
+       </div>
+     </div>
+  </div>
+</div></main>
+</div>
+</div>
+</body></html>
